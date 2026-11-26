@@ -89,7 +89,7 @@ export const products = [
       "Better control over inventory, orders, and costs",
       "A scalable ERP foundation for restaurants and chains",
     ],
-    productUrl: "https://fnb-demo.onrender.com/",
+    productUrl: "https://www.efnbmms.com/#contact",
     signupPaths: {
       admin: "/efnbmms/signup",
       vendor: "/efnbmms/vendor/signup",
