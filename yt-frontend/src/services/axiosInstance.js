@@ -69,7 +69,7 @@ API.interceptors.response.use(
       localStorage.removeItem("erp_user");
 
       // Website login modal lives on home page
-      window.location.href = "/";
+      window.location.href = "/login";
     }
     return Promise.reject(error);
   }

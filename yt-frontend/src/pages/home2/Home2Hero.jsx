@@ -1,159 +1,28 @@
-import React, { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { motion } from "../../components/MarketingMotion";
-import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import "./Home2Hero.css";
+import React from "react";
 import HeroImg from "../../assets/result.webp";
-import eecImage from "../../assets/eec.webp";
-import retailImage from "../../assets/eretailms.webp";
-import foodImage from "../../assets/efnbmms.webp";
-import sportsImage from "../../assets/esportm.webp";
-import { products } from "../../data/productData";
+import { scrollToSection } from "../../utils/sectionNavigation";
+import { ArrowDown } from "lucide-react";
 
-const productImages = {
-  "electronic-educare": eecImage,
-  "retail-management-system": retailImage,
-  "food-and-beverage-management-system": foodImage,
-  esportm: sportsImage,
-};
-
-const heroContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
-  },
-};
-
-const heroItemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
-const EYEBROW_WORDS = ["Software", "AI Systems", "Mobile App", "ERP System"];
-
-const Home2Hero = () => {
-  const [wordIndex, setWordIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(
-      () => setWordIndex((prev) => (prev + 1) % EYEBROW_WORDS.length),
-      2200
-    );
-    return () => clearInterval(timer);
-  }, []);
-
+export default function Home2Hero() {
   return (
-    <section id="home" className="v2-hero">
-      <motion.div
-        className="hero-content"
-        variants={heroContainerVariants}
-        initial={false}
-        animate="visible"
-      >
-        <div className="hero-copy">
-          <motion.p className="hero-kicker" variants={heroItemVariants}>
-            Industry-focused
-          </motion.p>
-          <motion.div className="hero-eyebrow" variants={heroItemVariants} aria-live="polite">
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={EYEBROW_WORDS[wordIndex]}
-                className="hero-eyebrow-word"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                {EYEBROW_WORDS[wordIndex]}
-              </motion.span>
-            </AnimatePresence>
-          </motion.div>
-          <motion.h1 className="hero-title" variants={heroItemVariants}>
-            <span className="sr-only">Software </span>Development <br />
-            <span className="highlight">Company</span>
-          </motion.h1>
-
-          <motion.p className="hero-subtitle" variants={heroItemVariants}>
-            Transform your operations with innovative software, AI-powered systems
-            and customized ERP solutions designed to scale your business efficiently.
-          </motion.p>
-
-          <motion.div className="hero-actions" variants={heroItemVariants}>
-            <button
-              className="cta-btn"
-              onClick={() => {
-                if (typeof window !== "undefined" && window.openFreeTrialModal) {
-                  window.openFreeTrialModal();
-                }
-              }}
-            >
-              Get Free Demo <ArrowRight size={17} aria-hidden="true" />
-            </button>
-
-            <button
-              className="cta-btn secondary-cta-btn"
-              onClick={() => {
-                const productsSection = document.getElementById("products");
-                if (productsSection) {
-                  productsSection.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-            >
-              Explore Our Products <ArrowRight size={17} aria-hidden="true" />
-            </button>
-          </motion.div>
-
+    <section id="home" className="light-hero editorial-hero">
+      <div className="light-shell hero-layout">
+        <div>
+          <div className="editorial-meta"><span className="editorial-status"><i />Now booking projects</span><span className="editorial-eyebrow">Product studio · Engineering partner</span></div>
+          <h1><span>We engineer</span><br /><em className="serif-accent">software</em><br />that matters<span className="copper-dot">.</span></h1>
+          <p className="light-lead">YarrowTech designs, builds and scales digital products — from our own platforms to custom software, cloud and AI solutions for teams that refuse to stand still.</p>
+          <div className="light-actions">
+            <a className="light-button" href="#products" onClick={e => { e.preventDefault(); scrollToSection("products"); }}>Explore our products <span aria-hidden="true">↗</span></a>
+            <button type="button" className="light-button light-button-outline" onClick={() => window.openFreeTrialModal?.()}>Start a project</button>
+          </div>
+          <div className="editorial-scroll"><span>Est. 2016</span><span>Move your cursor ↗</span></div>
         </div>
-
-        <motion.div
-          className="heroImg"
-          aria-hidden="true"
-          variants={heroItemVariants}
-          whileHover={{ scale: 1.02 }}
-          transition={{ type: "spring", stiffness: 220, damping: 22 }}
-        >
-          <img src={HeroImg} alt="Yarrow Tech laptop and phone showcase" width="1120" height="696" fetchPriority="high" />
-        </motion.div>
-
-        <motion.div className="hero-products-strip" variants={heroItemVariants}>
-          <div className="hero-products-heading">
-            <h2 className="hero-products-label">Our Products</h2>
-            <a className="hero-products-all" href="#products">
-              View All Products <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="hero-products-grid">
-            {products.map((product) => (
-              <div key={product.slug} className="hero-product-card">
-                <Link
-                  className="hero-product-link"
-                  to={`/products/${product.slug}`}
-                  aria-label={`View ${product.shortName} product`}
-                >
-                  <img
-                    src={productImages[product.slug]}
-                    alt={`${product.shortName} product preview`}
-                    className="hero-product-image"
-                    width="1254"
-                    height="1254"
-                  />
-                  <span className="hero-product-arrow" aria-hidden="true">
-                    <ArrowRight size={18} />
-                  </span>
-                </Link>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </motion.div>
+        <figure className="light-hero-visual">
+          <img src={HeroImg} alt="YarrowTech software displayed on a laptop, tablet and phone" width="1120" height="696" fetchPriority="high" />
+          <button type="button" className="editorial-scroll-badge" onClick={() => scrollToSection("products")} aria-label="Scroll to products"><span>SCROLL TO EXPLORE · YARROWTECH · </span><b><ArrowDown size={18} aria-hidden="true" /></b></button>
+        </figure>
+      </div>
+      <div className="editorial-marquee" aria-label="Capabilities"><span>Product engineering</span><i>✦</i><span>Cloud &amp; DevOps</span><i>✦</i><span>Data &amp; AI</span><i>✦</i><span>UX &amp; product design</span><i>✦</i><span>SaaS platforms</span></div>
     </section>
   );
-};
-
-export default Home2Hero;
-
+}

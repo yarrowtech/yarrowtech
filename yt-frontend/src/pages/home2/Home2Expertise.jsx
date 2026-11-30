@@ -89,7 +89,7 @@ export default function Home2Expertise() {
           viewport={{ once: true, amount: 0.6 }}
           variants={fadeUp}
         >
-          Our Expertise
+          Our expertise
         </motion.h2>
         <motion.p
           className="subtitle"
@@ -117,15 +117,16 @@ export default function Home2Expertise() {
 
             <div className="v2-scroll-inline">
               <div className="scroll-inline-track">
-                {[...cat.tools, ...cat.tools].map((tool, index) => (
-                  <div className="tool-inline" key={index}>
+                {cat.tools.map((tool) => (
+                  <div className="tool-inline" key={tool.name}>
                     <img
                       loading="lazy"
                       decoding="async"
                       width="32"
                       height="32"
                       src={tool.logo}
-                      alt={tool.name}
+                      alt=""
+                      onError={event => { event.currentTarget.style.visibility = "hidden"; }}
                       className={`tool-inline-logo ${
                         darkLogos.includes(tool.name) ? "white-bg-logo" : ""
                       }`}

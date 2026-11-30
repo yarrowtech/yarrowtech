@@ -69,7 +69,7 @@ API.interceptors.response.use(
       localStorage.removeItem("erp_user");
 
       // Redirect to the site's login (header login modal)
-      window.location.href = "/";
+      window.location.href = "/login";
     }
 
     return Promise.reject(error);

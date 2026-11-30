@@ -70,10 +70,10 @@ try {
   await live.waitForTimeout(200);
   assert.equal(await live.locator('link[rel="canonical"]').getAttribute('href'), 'https://yarrowtech.in/services/erp-development');
   await live.goto(server.origin + '/admin');
-  await live.waitForURL(server.origin + '/');
+  await live.waitForURL(server.origin + '/login');
   await live.evaluate(() => { localStorage.setItem('erp_token', 'invalid-test-token'); localStorage.removeItem('erp_role'); });
   await live.goto(server.origin + '/admin');
-  await live.waitForURL(server.origin + '/');
+  await live.waitForURL(server.origin + '/login');
   await live.evaluate(() => localStorage.removeItem('erp_token'));
   assert.equal(errors.length, 0, errors.join('; '));
   console.log(`PASS: ${publicRoutes.length} prerendered pages, metadata, sitemap, schema, status codes, private headers, client navigation and responsive layouts.`);

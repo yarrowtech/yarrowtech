@@ -107,7 +107,7 @@ export default function Sidebar({ open = false, onClose }) {
       localStorage.removeItem("erp_token");
       localStorage.removeItem("erp_role");
       localStorage.removeItem("erp_user");
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
     }
   };
 

@@ -369,7 +369,7 @@
 // ======================= */
 // function NotFound() {
 //   return (
-//     <div style={{ padding: "60px", textAlign: "center" }}>
+//     <div className="not-found">
 //       <h1>404 – Page Not Found</h1>
 //       <p>The page you are trying to access does not exist.</p>
 //     </div>
@@ -543,8 +543,11 @@ const Footer = lazy(() => import("./components/Footer"));
 import RequestDemoForm from "./components/RequestDemoForm";
 import Home2 from "./pages/home2/Home2";
 import Home2Footer from "./pages/home2/Home2Footer";
+import HomeRedirect from "./components/HomeRedirect";
+import LoginPage from "./pages/LoginPage";
 
 /* ⭐ FLOATING CONTACT MENU */
+import PageTransition from "./components/PageTransition";
 import ContactMenu from "./components/ContactMenu";
 
 /* 🔐 ERP PROTECTED ROUTE */
@@ -654,7 +657,7 @@ function ContactMenuWrapper() {
 ======================= */
 function NotFound() {
   return (
-    <div style={{ padding: "60px", textAlign: "center" }}>
+    <div className="not-found">
       <Seo title="Page Not Found" noindex />
       <h1>404 – Page Not Found</h1>
       <p>The page you are trying to access does not exist.</p>
@@ -673,18 +676,32 @@ export default function App() {
         <RouteMetadata />
         <ProjectAnalyticsTracker />
         <ContactMenuWrapper />
+        <PageTransition />
 
         <div className="app">
           <Suspense fallback={<div role="status" style={{ padding: "120px 24px" }}>Loading page...</div>}>
           <Routes>
-            {/* PUBLIC HOME */}
+            {/* PUBLIC HOME – static page in home4/index.html */}
+            <Route path="/" element={<HomeRedirect />} />
+
             <Route
-              path="/"
+              path="/home-previous"
               element={
                 <>
                   <Header headerClass="header-warm" />
                   <Home2 />
                   <ScrollProgress />
+                </>
+              }
+            />
+
+            <Route
+              path="/login"
+              element={
+                <>
+                  <Header headerClass="header-warm" openLogin />
+                  <LoginPage />
+                  <Home2Footer />
                 </>
               }
             />
@@ -700,7 +717,7 @@ export default function App() {
               }
             />
 
-            <Route path="/products" element={<><Header headerClass="header-warm" /><ProductsPage /><Home2Footer /></>} />
+            <Route path="/products" element={<><Header headerClass="header-landing" /><ProductsPage /><Home2Footer /></>} />
 
             {["/services", "/services/:slug", "/industries", "/industries/:slug", "/blog", "/blog/:slug", "/case-studies", "/contact"].map(path => (
               <Route key={path} path={path} element={<><Header headerClass="header-warm" /><MarketingPage /><Home2Footer /></>} />
@@ -729,7 +746,7 @@ export default function App() {
               path="/products/:productSlug"
               element={
                 <>
-                  <Header headerClass="header-warm" />
+                  <Header headerClass="header-landing" />
                   <ProductDetailsPage />
                   <Home2Footer />
                 </>
@@ -741,7 +758,7 @@ export default function App() {
               path="/efnbmms/signup"
               element={
                 <>
-                  <Header headerClass="header-warm" />
+                  <Header headerClass="header-landing" />
                   <EfnbmmsSignupPage />
                   <Home2Footer />
                 </>
@@ -752,21 +769,9 @@ export default function App() {
               path="/efnbmms/vendor/signup"
               element={
                 <>
-                  <Header headerClass="header-warm" />
+                  <Header headerClass="header-landing" />
                   <EfnbmmsVendorSignupPage />
                   <Home2Footer />
-                </>
-              }
-            />
-
-            {/* HOME2 – direct route kept alongside the new default landing page */}
-            <Route
-              path="/home2"
-              element={
-                <>
-                  <Header headerClass="header-warm" />
-                  <Home2 />
-                  <ScrollProgress />
                 </>
               }
             />

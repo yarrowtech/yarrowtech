@@ -16,8 +16,9 @@ export async function startPreview() {
     if (redirects[pathname]) { res.writeHead(308, { Location: redirects[pathname] }); res.end(); return; }
     let file;
     let status = 200;
-    if (publicRoutes.includes(pathname)) file = path.join(dist, pathname.slice(1), 'index.html');
-    else if (/^\/(admin|manager|techlead|client|product-user)(\/|$)/.test(pathname) || /^\/efnbmms\/(signup|vendor\/signup)$/.test(pathname)) {
+    if (pathname === '/') file = path.join(dist, 'home4', 'index.html');
+    else if (publicRoutes.includes(pathname)) file = path.join(dist, pathname.slice(1), 'index.html');
+    else if (/^\/(admin|manager|techlead|client|product-user)(\/|$)/.test(pathname) || /^\/efnbmms\/(signup|vendor\/signup)$/.test(pathname) || /^\/(login|home-previous)$/.test(pathname)) {
       file = path.join(dist, 'app-shell.html');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     } else {

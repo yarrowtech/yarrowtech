@@ -28,7 +28,7 @@ export default function ProductUserSidebar() {
       localStorage.removeItem("erp_role");
       localStorage.removeItem("erp_user");
       toast.success("Logged out successfully");
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
     }
   };
 

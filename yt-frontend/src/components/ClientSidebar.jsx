@@ -94,7 +94,7 @@ export default function ClientSidebar({ open = false, onClose = () => {} }) {
       toast.success("Logged out successfully");
 
       setTimeout(() => {
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
       }, 500);
     }
   };

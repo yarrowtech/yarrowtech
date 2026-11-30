@@ -13,6 +13,7 @@ import logo from "../assets/logo.png";
 import CareerForm from "../components/CareerForm";
 import ContactPage from "../pages/contact";
 import RequestDemoForm from "../components/RequestDemoForm";
+import ThemeToggle from "../components/ThemeToggle";
 
 const RAW_API_BASE =
   import.meta.env.VITE_API_URL ||
@@ -25,15 +26,15 @@ const IS_GOOGLE_AUTH_ENABLED = Boolean(GOOGLE_CLIENT_ID);
 
 const NAV_LINKS = [
   { label: "Home", hash: "" },
-  { label: "Services", hash: "#services", path: "/services" },
   { label: "Products", hash: "#products", path: "/products" },
+  { label: "Services", hash: "#services", path: "/services" },
   { label: "Expertise", hash: "#expertise" },
-  { label: "FAQ", hash: "#faq" },
   { label: "About", hash: "#about" },
+  { label: "FAQ", hash: "#faq" },
   { label: "Career", hash: "#career" },
 ];
 
-export default function Header({ headerClass = "" }) {
+export default function Header({ headerClass = "", openLogin = false }) {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("");
@@ -41,7 +42,7 @@ export default function Header({ headerClass = "" }) {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const [showLogin, setShowLogin] = useState(false);
+  const [showLogin, setShowLogin] = useState(() => openLogin && !localStorage.getItem("token"));
   const [showRegister, setShowRegister] = useState(false);
   const [showCareer, setShowCareer] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
@@ -110,25 +111,26 @@ export default function Header({ headerClass = "" }) {
   }, []);
 
   useEffect(() => {
-    const sections = ["home", "services", "products", "expertise", "faq", "about"];
+    // Page order on the homepage. Unnamed sections between these keep the
+    // previous link highlighted, so the active link never jumps back to Home.
+    const sections = ["home", "products", "services", "expertise", "about", "faq"];
 
     const handleScroll = () => {
-      const threshold = 150;
+      const threshold = 140;
       let nextActiveHash = "";
 
       sections.forEach((id) => {
         const section = document.getElementById(id);
         if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= threshold && rect.bottom > threshold) {
-          nextActiveHash = `#${id}`;
+        if (section.getBoundingClientRect().top <= threshold) {
+          nextActiveHash = id === "home" ? "" : `#${id}`;
         }
       });
 
       setActiveHash(nextActiveHash);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
@@ -422,14 +424,12 @@ export default function Header({ headerClass = "" }) {
     }
 
     if (!hash) {
-      setActiveHash("");
-      navigate('/');
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.location.assign("/");
       return;
     }
 
     setActiveHash(hash);
-    if (!scrollToSection(hash.slice(1))) navigate(`/${hash}`);
+    if (!scrollToSection(hash.slice(1))) navigate(`/home-previous${hash}`);
   };
 
   const modalAnim = {
@@ -497,12 +497,12 @@ export default function Header({ headerClass = "" }) {
             <span className="logo-text">Yarrowtech</span>
           </motion.a>
 
-          <nav className={`nav-menu ${menuOpen ? "open" : ""}`}>
+          <nav id="primary-navigation" aria-label="Main navigation" className={`nav-menu ${menuOpen ? "open" : ""}`}>
             {NAV_LINKS.map((item) => (
               <a
                 key={item.label}
-                href={item.path || `/${item.hash}`}
-                onClick={item.path ? undefined : (event) => handleNav(event, item.hash)}
+                href={item.path || (item.hash ? `/home-previous${item.hash}` : "/")}
+                onClick={item.path ? (event) => { event.preventDefault(); setMenuOpen(false); navigate(item.path); } : (event) => handleNav(event, item.hash)}
                 className={`nav-link ${activeHash === item.hash ? "active" : ""}`}
               >
                 {item.label}
@@ -536,12 +536,14 @@ export default function Header({ headerClass = "" }) {
             </div>
           </nav>
 
-          <div className="header-buttons">{renderAuthActions()}</div>
+          <div className="header-buttons"><ThemeToggle />{renderAuthActions()}</div>
 
           <button
             className={`hamburger ${menuOpen ? "open" : ""}`}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             <span></span>
             <span></span>

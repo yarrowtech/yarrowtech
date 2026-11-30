@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "../../components/MarketingMotion";
 import "./Home2Footer.css";
+import logo from "../../assets/logo.png";
 import { Linkedin, Facebook, Instagram, Mail, Phone, MapPin } from "lucide-react";
 
 const footerContainerVariants = {
@@ -34,7 +35,7 @@ export default function Home2Footer() {
         >
 
           <motion.div className="footer-col" variants={footerItemVariants}>
-            <h3 className="footer-logo">YarrowTech</h3>
+            <h3 className="footer-logo"><img src={logo} alt="YarrowTech" width="522" height="610" /></h3>
             <p className="footer-text">
               Empowering businesses with modern, scalable and intelligent digital solutions.
             </p>
@@ -43,11 +44,11 @@ export default function Home2Footer() {
           <motion.div className="footer-col footer-links-col" variants={footerItemVariants}>
             <h4>Quick Links</h4>
             <nav className="footer-links">
-              <a href="/#home">Home</a>
+              <a href="/">Home</a>
               <a href="/services">Services</a>
               <a href="/products">Products</a>
-              <a href="/#expertise">Expertise</a>
-              <a href="/#about">About</a>
+              <a href="/home-previous#expertise">Expertise</a>
+              <a href="/home-previous#about">About</a>
               <a href="/industries">Industries</a>
               <a href="/blog">Guides</a>
               <a href="/case-studies">Case Studies</a>
@@ -62,11 +63,11 @@ export default function Home2Footer() {
 
               <div className="contact-text">
                 <div className="footer-info">
-                  <Mail size={18} /> yarrowtech@yarrowtech.in
+                  <Mail size={18} /> <a href="mailto:yarrowtech@yarrowtech.in">yarrowtech@yarrowtech.in</a>
                 </div>
 
                 <div className="footer-info">
-                  <Phone size={18} /> +91 6293764220
+                  <Phone size={18} /> <a href="tel:+916293764220">+91 6293764220</a>
                 </div>
 
                 <div className="footer-info">
@@ -74,14 +75,14 @@ export default function Home2Footer() {
                 </div>
 
                 <div className="footer-socials">
-                  <a href="https://www.linkedin.com/company/yarrowtech" target="_blank" className="glow-hover">
-                    <Linkedin size={22} />
+                  <a href="https://www.linkedin.com/company/yarrowtech" target="_blank" rel="noopener noreferrer" className="glow-hover">
+                    <Linkedin size={22} aria-label="LinkedIn" />
                   </a>
-                  <a href="https://www.facebook.com/profile.php?id=61592776067969" target="_blank" className="glow-hover">
-                    <Facebook size={22} />
+                  <a href="https://www.facebook.com/profile.php?id=61592776067969" target="_blank" rel="noopener noreferrer" className="glow-hover">
+                    <Facebook size={22} aria-label="Facebook" />
                   </a>
-                  <a href="https://www.instagram.com/yarrowtech_official?igsi=a3d6YzN1ZDhjems5" target="_blank" className="glow-hover">
-                    <Instagram size={22} />
+                  <a href="https://www.instagram.com/yarrowtech_official?igsi=a3d6YzN1ZDhjems5" target="_blank" rel="noopener noreferrer" className="glow-hover">
+                    <Instagram size={22} aria-label="Instagram" />
                   </a>
                 </div>
               </div>

@@ -32,7 +32,8 @@ try {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   // Build snapshots must not send analytics, load maps or depend on external APIs.
   await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-  for (const route of [...publicRoutes, '/404']) {
+  // "/" is already static HTML (home4/index.html).
+  for (const route of [...publicRoutes.filter(route => route !== '/'), '/404']) {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

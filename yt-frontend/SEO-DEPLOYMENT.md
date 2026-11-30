@@ -8,7 +8,7 @@ The Vercel project root must be `yt-frontend`. `vercel.json` sets the build comm
 
 The private shell contains no ERP data. Existing APIs validate JWTs and roles; private HTML receives `X-Robots-Tag: noindex, nofollow`. `robots.txt` permits reading those directives. Crawl rules are not authentication. This work verifies representative HTTP endpoints, not a full ERP security audit.
 
-Existing `/home2` and `/home-classic` URLs redirect to `/`; old section routes redirect to homepage anchors. Unknown public paths return HTTP 404. The `www` hostname redirects to `https://yarrowtech.in`; both domains must be connected to this Vercel project. Vercel manages HTTPS.
+The home page at `/` is the static `home4/index.html` (assets in `public/home4/`). The previous home page is at `/home-previous` (noindex) and login is at `/login`. `/home2`, `/home3`, `/home4` and `/home-classic` redirect to `/`; old section routes redirect to `/home-previous` anchors. Unknown public paths return HTTP 404. The `www` hostname redirects to `https://yarrowtech.in`; both domains must be connected to this Vercel project. Vercel manages HTTPS.
 
 ## Verification commands
 

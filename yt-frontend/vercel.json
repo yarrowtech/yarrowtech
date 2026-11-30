@@ -41,6 +41,20 @@
       }
     },
     {
+      "src": "/home3",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/home4",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
       "src": "/home-classic",
       "status": 308,
       "headers": {
@@ -51,21 +65,21 @@
       "src": "/expertise",
       "status": 308,
       "headers": {
-        "Location": "/#expertise"
+        "Location": "/home-previous#expertise"
       }
     },
     {
       "src": "/faq",
       "status": 308,
       "headers": {
-        "Location": "/#faq"
+        "Location": "/home-previous#faq"
       }
     },
     {
       "src": "/about",
       "status": 308,
       "headers": {
-        "Location": "/#about"
+        "Location": "/home-previous#about"
       }
     },
     {
@@ -77,7 +91,7 @@
     },
     {
       "src": "/",
-      "dest": "/index.html"
+      "dest": "/home4/index.html"
     },
     {
       "src": "/services",
@@ -192,6 +206,13 @@
     },
     {
       "src": "/efnbmms/(signup|vendor/signup)",
+      "dest": "/app-shell.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "src": "/(login|home-previous)",
       "dest": "/app-shell.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow"

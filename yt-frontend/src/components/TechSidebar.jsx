@@ -22,7 +22,7 @@ export default function TechSidebar({ open = false, onClose }) {
     localStorage.removeItem("erp_name");
 
     // ✅ Redirect safely
-    navigate("/", { replace: true });
+    navigate("/login", { replace: true });
   };
 
   return (

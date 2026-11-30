@@ -1,178 +1,70 @@
 import React from "react";
-import { ArrowRight, GraduationCap, Store, Trophy, UtensilsCrossed } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion } from "../../components/MarketingMotion";
+import { Link } from "react-router-dom";
 import { products } from "../../data/productData";
-import "./Home2Products.css";
 
-const DISPLAY_NAMES = {
-  "electronic-educare": "EEC - Electronic Educare",
-  "retail-management-system": "ERetailMS - Retail Management System",
-  "food-and-beverage-management-system":
-    "EFNBMMS - Food & Beverage Management System",
-  esportm: "ESPORTM - Sports Management System",
-};
-
-const DECO_ICONS = {
-  "electronic-educare": GraduationCap,
-  "retail-management-system": Store,
-  "food-and-beverage-management-system": UtensilsCrossed,
-  esportm: Trophy,
-};
-
-// Content for the small dashboard preview shown on each card.
-const PREVIEWS = {
+// Concise showcase copy and accents; product detail pages keep the fuller data.
+const showcase = {
   "electronic-educare": {
-    brand: "EEC",
-    nav: ["Dashboard", "Students", "Teachers", "Classes", "Exams", "Reports"],
-    stats: [["Students", "1,250"], ["Teachers", "86"]],
-    bars: [30, 44, 38, 58, 50, 72, 84],
-    chartTitle: "Attendance",
+    title: "EEC", industry: "Education", name: "Electronic Educare",
+    lines: ["School ERP + learning", "Students • teachers • exams", "Classes • reports"],
+    accent: "#b7791f", text: "#855600", path: "M440 370 H422 V200 H390",
   },
   "retail-management-system": {
-    brand: "ERetailMS",
-    nav: ["Dashboard", "Products", "Inventory", "Sales", "Vendors", "Reports"],
-    stats: [["Total Sales", "₹2,48,500"], ["Products", "2,580"]],
-    bars: [28, 40, 34, 56, 48, 68, 88],
-    chartTitle: "Sales Overview",
+    title: "ERetailMS", industry: "Retail", name: "Retail Management System",
+    lines: ["Connected retail operations", "Inventory • sales • vendors", "Products • reports"],
+    accent: "#2563eb", text: "#1d4ed8", path: "M560 370 H578 V200 H610",
   },
   "food-and-beverage-management-system": {
-    brand: "EFNBMMS",
-    nav: ["Dashboard", "Orders", "Menu", "Inventory", "Staff", "Reports"],
-    stats: [["Today's Orders", "120"], ["Revenue", "₹28,430"]],
-    bars: [26, 38, 46, 42, 62, 70, 90],
-    chartTitle: "Order Trends",
+    title: "EFNBMMS", industry: "Food & beverage", name: "Food & Beverage Management System",
+    lines: ["Restaurant and kitchen operations", "Orders • menu • inventory", "Staff • kitchen operations"],
+    accent: "#15803d", text: "#136c34", path: "M440 430 H422 V600 H390",
   },
   esportm: {
-    brand: "SportM",
-    nav: ["Dashboard", "Players", "Teams", "Matches", "Analytics", "Reports"],
-    stats: [["Total Players", "320"], ["Matches", "156"]],
-    bars: [32, 44, 40, 58, 52, 74, 86],
-    chartTitle: "Performance Overview",
+    title: "ESPORTM", industry: "Sports", name: "Sports Management System",
+    lines: ["SportM", "Players • teams • matches", "Performance analytics"],
+    accent: "#7c3aed", text: "#6d28d9", path: "M560 430 H578 V600 H610",
   },
 };
 
 export default function Home2Products({ standalone = false }) {
-  const Heading = standalone ? 'h1' : 'h2';
+  const Heading = standalone ? "h1" : "h2";
   return (
-    <section id="products" className="v2-products-section">
-      <div className="container">
-        <motion.div
-          className="products-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <span className="products-kicker">Our Products</span>
-          <Heading className="title">
-            Our <span>Products</span>
-          </Heading>
-          <p className="subtitle">
-            Purpose-built platforms for modern businesses
-          </p>
-        </motion.div>
-
-        <div className="products-list">
-          {products.map((product, index) => (
-            <ProductCard key={product.slug} product={product} index={index} />
-          ))}
+    <section id="products" className="light-products light-section">
+      <div className="light-shell">
+        <div className="light-heading">
+          <p className="light-kicker">The YarrowTech product family</p>
+          <Heading>Four industries. One shared vision.</Heading>
+          <p>Purpose-built platforms that make everyday work simpler.</p>
         </div>
+        <div className="ecosystem">
+          <svg className="ecosystem-lines" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+            {products.map(({ slug }) => <path key={slug} d={showcase[slug].path} stroke={showcase[slug].accent} />)}
+          </svg>
+          <div className="ecosystem-hub">
+            <strong>YarrowTech</strong>
+            <b>Product ecosystem</b>
+            <span>{products.length} industry platforms</span>
+          </div>
+          {products.map(({ slug }, index) => {
+            const { title, industry, name, lines, accent, text } = showcase[slug];
+            return (
+              <article key={slug} className="ecosystem-card" style={{ "--product-accent": accent, "--product-text": text }}>
+                <div className="ecosystem-card-top">
+                  <span className="ecosystem-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{industry}</span>
+                </div>
+                <h3>{title}</h3>
+                <p className="ecosystem-name">{name}</p>
+                <ul>{lines.map(line => <li key={line}>{line}</li>)}</ul>
+                <Link to={`/products/${slug}`}>
+                  Explore platform<span className="sr-only">: {title}</span><span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+        <p className="ecosystem-note">Connected by the YarrowTech brand. Each platform serves its own industry.</p>
       </div>
     </section>
-  );
-}
-
-function ProductCard({ product, index }) {
-  const navigate = useNavigate();
-  const preview = PREVIEWS[product.slug];
-  const DecoIcon = DECO_ICONS[product.slug];
-  const ProductIcon = product.icon || DecoIcon;
-  const openProduct = () => navigate(`/products/${product.slug}`);
-
-  return (
-    <motion.div
-      className="product-card"
-      style={{ "--accent": product.accent }}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.6,
-        delay: (index % 2) * 0.12,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      viewport={{ once: true, amount: 0.25 }}
-      whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
-      whileTap={{ scale: 0.99, transition: { duration: 0.12 } }}
-      onClick={openProduct}
-    >
-      <span className="accent-bar" />
-      <span className="card-glow" aria-hidden="true" />
-
-      <div className="card-copy">
-        <div className="product-icon">
-          {product.logo ? (
-            <img src={product.logo} alt="" className="product-logo" />
-          ) : (
-            <ProductIcon size={30} aria-hidden="true" />
-          )}
-        </div>
-
-        <span className="product-category">{product.category}</span>
-        <h3>{DISPLAY_NAMES[product.slug] || product.name}</h3>
-        <p>{product.description}</p>
-
-        <Link
-          className="product-detail-link"
-          to={`/products/${product.slug}`}
-          onClick={(event) => event.stopPropagation()}
-          aria-label={`View ${DISPLAY_NAMES[product.slug] || product.name} details`}
-        >
-          View product details
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </div>
-
-      {preview && (
-        <div className="card-preview" aria-hidden="true">
-          {DecoIcon && (
-            <DecoIcon className="preview-deco" size={86} strokeWidth={1.2} />
-          )}
-          <div className="mini-dash">
-            <div className="mini-top">
-              <b>{preview.brand}</b>
-              <i />
-            </div>
-            <div className="mini-body">
-              <ul className="mini-nav">
-                {preview.nav.map((item, i) => (
-                  <li key={item} className={i === 0 ? "active" : ""}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mini-main">
-                <div className="mini-stats">
-                  {preview.stats.map(([label, value]) => (
-                    <div key={label}>
-                      <small>{label}</small>
-                      <strong>{value}</strong>
-                    </div>
-                  ))}
-                </div>
-                <div className="mini-chart">
-                  <small>{preview.chartTitle}</small>
-                  <div className="mini-bars">
-                    {preview.bars.map((h, i) => (
-                      <span key={i} style={{ height: `${h}%` }} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </motion.div>
   );
 }

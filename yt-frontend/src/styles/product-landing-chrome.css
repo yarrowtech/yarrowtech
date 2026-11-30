@@ -1,0 +1,68 @@
+/* Header, footer and signup forms on product pages, matching the home page.
+   Scoped to routes that render <Header headerClass="header-landing" />. */
+#root {
+  --lp-bg: #faf8f5; --lp-fg: #0a0a0a; --lp-muted: #57524c; --lp-line: rgba(10, 10, 10, .12);
+  --lp-card: #ffffff; --lp-accent: #9a5e28; --lp-copper: #b87333; --lp-soft: #f4e3d0;
+}
+html[data-theme="dark"] #root {
+  --lp-bg: #0a0a0a; --lp-fg: #faf8f5; --lp-muted: #a8a29b; --lp-line: rgba(250, 248, 245, .13);
+  --lp-card: #151311; --lp-accent: #d9a26e; --lp-soft: #2a2018;
+}
+
+/* ---------- Header ---------- */
+#root .header.header-landing, #root .header.header-landing.scrolled {
+  height: 72px; background: color-mix(in srgb, var(--lp-bg) 86%, transparent); border-bottom: 1px solid var(--lp-line);
+  box-shadow: none; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-family: "Inter Tight", system-ui, sans-serif;
+}
+#root .header-landing .header-container { max-width: 1600px; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+#root .header-landing .logo-mark { width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; box-shadow: none; }
+html[data-theme="dark"] #root .header-landing .logo-mark { background: #faf8f5; }
+#root .header-landing .logo-mark::before { display: none; }
+#root .header-landing .logo-img { width: 36px; height: 36px; filter: none; }
+#root .header-landing .logo-text { color: #754324; font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: .04em; text-shadow: none; }
+html[data-theme="dark"] #root .header-landing .logo-text { color: #d9a26e; }
+#root .header-landing .nav-link { background: transparent; color: var(--lp-muted); font-weight: 500; text-shadow: none; }
+#root .header-landing .nav-link:hover, #root .header-landing .nav-link.active { background: transparent; color: var(--lp-fg); }
+#root .header-landing .nav-link::after { background: var(--lp-copper); }
+#root .header-landing :is(.contact-btn, .login-btn, .theme-toggle-btn) { min-height: 44px; border-radius: 999px; box-shadow: none; font-family: inherit; }
+#root .header-landing .contact-btn { background: var(--lp-fg); border: 1px solid var(--lp-fg); color: var(--lp-bg); }
+#root .header-landing .contact-btn:hover { background: #9a5e28; border-color: #9a5e28; color: #fff; }
+#root .header-landing .login-btn { background: transparent; border: 1px solid var(--lp-line); color: var(--lp-fg); }
+#root .header-landing .login-btn:hover { border-color: var(--lp-copper); color: var(--lp-accent); }
+#root .header-landing .theme-toggle-btn { width: auto; padding: 9px 11px; background: transparent; border: 1px solid var(--lp-line); color: var(--lp-fg); }
+#root .header-landing .theme-toggle-btn span { display: none; }
+#root .header-landing .hamburger span { background: var(--lp-fg); }
+#root .header-landing .nav-menu.open { top: 72px; height: calc(100dvh - 72px); background: var(--lp-bg); border-top: 1px solid var(--lp-line); }
+
+/* ---------- Footer ---------- */
+#root .header-landing ~ .v2-footer-wave { display: none; }
+#root .header-landing ~ .v2-footer-section { background: var(--lp-bg); border-top: 1px solid var(--lp-line); padding-top: 5rem; font-family: "Inter Tight", system-ui, sans-serif; }
+#root .header-landing ~ .v2-footer-section .footer-container { max-width: 1504px; }
+#root .header-landing ~ .v2-footer-section :is(h3, h4, p, a, span, .footer-info, .footer-bottom, .footer-text) { color: var(--lp-fg); font-family: inherit; }
+#root .header-landing ~ .v2-footer-section .footer-text { color: var(--lp-muted); }
+#root .header-landing ~ .v2-footer-section h4 { font: 400 .72rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--lp-muted); }
+#root .header-landing ~ .v2-footer-section a:hover { color: var(--lp-accent); }
+#root .header-landing ~ .v2-footer-section .footer-info svg { color: var(--lp-copper); }
+#root .header-landing ~ .v2-footer-section .footer-bottom { border-color: var(--lp-line); }
+#root .header-landing ~ .v2-footer-section .footer-map { border-color: var(--lp-line); box-shadow: none; }
+#root .header-landing ~ .v2-footer-section::after { border-color: var(--lp-line); -webkit-text-stroke-color: color-mix(in srgb, var(--lp-fg) 22%, transparent); }
+
+/* ---------- EFNBMMS signup forms ---------- */
+#root .header-landing ~ .efnbmms-signup-page { background: var(--lp-bg); color: var(--lp-fg); font-family: "Inter Tight", system-ui, sans-serif; }
+#root .efnbmms-signup-page :is(h1, h2, h3, button, input) { font-family: "Inter Tight", system-ui, sans-serif; }
+#root .efnbmms-signup-page :is(h1, h2, h3, .amount, .ck-plan-price b, .ck-sum-plan strong, .ck-plan) { color: var(--lp-fg); letter-spacing: -.02em; }
+#root .efnbmms-signup-page :is(.ck-header, .efnbmms-signup-header) h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
+#root .efnbmms-signup-page :is(p, .ck-muted, .ck-back, .efnbmms-back-link, .ck-plan-desc, .ck-plan li, .ck-sum-features li, .ck-field > span, .ck-plan-price i, .ck-plan-price s, .ck-sum-plan span, .efnbmms-plan-card li, .cycle) { color: var(--lp-muted); }
+#root .efnbmms-signup-page :is(.ck-card, .ck-summary, .ck-plan, .ck-steps li, .efnbmms-signup-form, .efnbmms-plan-card, .efnbmms-success-card, .efnbmms-billing-toggle, .cf-card) { background: var(--lp-card); border-color: var(--lp-line); box-shadow: none; }
+#root .efnbmms-signup-page :is(.ck-card, .ck-summary, .efnbmms-signup-form, .efnbmms-success-card) { border-radius: 1.5rem; }
+#root .efnbmms-signup-page :is(input, .ck-field input) { background: var(--lp-bg); border-color: var(--lp-line); color: var(--lp-fg); }
+#root .efnbmms-signup-page input:focus { border-color: var(--lp-copper); box-shadow: 0 0 0 3px rgba(184, 115, 51, .22); }
+#root .efnbmms-signup-page :is(.ck-plan:hover, .ck-plan.selected, .efnbmms-plan-card.selected, .ck-steps li.active) { border-color: var(--lp-copper); }
+#root .efnbmms-signup-page :is(.ck-plan.selected, .ck-steps li.active, .ck-total, .efnbmms-order-summary, .efnbmms-eyebrow, .ck-rules li.ok) { background: var(--lp-soft); border-color: var(--lp-copper); color: var(--lp-fg); }
+#root .efnbmms-signup-page :is(.ck-total span, .ck-total strong, .ck-total small, .efnbmms-order-summary *) { color: var(--lp-fg); }
+#root .efnbmms-signup-page :is(.ck-num, .ck-steps li.active span, .ck-toggle button.active, .ck-badge, .ck-plan.selected .ck-plan-check, .efnbmms-billing-toggle button.active, .efnbmms-plan-badge) { background: #9a5e28; border-color: #9a5e28; color: #fff; }
+#root .efnbmms-signup-page :is(.ck-plan li, .efnbmms-plan-card li)::before { background: var(--lp-copper); }
+#root .efnbmms-signup-page :is(.ck-link, .ck-sum-features svg, .ck-secure svg, .efnbmms-success-icon, .ck-back:hover, .efnbmms-back-link:hover) { color: var(--lp-accent); }
+#root .efnbmms-signup-page :is(.ck-toggle, .ck-rules li, .ck-steps li span) { background: var(--lp-bg); border-color: var(--lp-line); }
+#root .efnbmms-signup-page :is(.ck-submit, .efnbmms-primary-btn) { border-radius: 999px; background: var(--lp-fg); color: var(--lp-bg); box-shadow: none; }
+#root .efnbmms-signup-page :is(.ck-submit, .efnbmms-primary-btn):hover:not(:disabled) { background: #9a5e28; color: #fff; }

@@ -5,6 +5,8 @@ import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
 import App, { prepareInitialPage } from "./App.jsx";
 import "./styles/responsive.css";
+import "./styles/marketing-light.css";
+import "./styles/product-landing-chrome.css";
 
 async function mount() {
   // Let the entry module finish before loading chunks that share its components.

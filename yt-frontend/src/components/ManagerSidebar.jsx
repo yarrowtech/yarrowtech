@@ -41,7 +41,7 @@ const managerName = formatName(erpUser?.name || "manager");
       localStorage.removeItem("erp_user");
 
       toast.success("Logged out successfully");
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
     }
   };
 

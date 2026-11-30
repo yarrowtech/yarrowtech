@@ -6,7 +6,7 @@ export default function ERPProtectedRoute({ role, children }) {
 
   // 🔐 ONLY authentication check
   if (!token) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   // 🔐 Role check (SAFE + NORMALIZED)
@@ -19,7 +19,7 @@ export default function ERPProtectedRoute({ role, children }) {
 
     // Missing roles must not bypass the role gate. APIs independently verify JWTs.
     if (savedRole !== requiredRole) {
-      return <Navigate to="/" replace />;
+      return <Navigate to="/login" replace />;
     }
   }
 
