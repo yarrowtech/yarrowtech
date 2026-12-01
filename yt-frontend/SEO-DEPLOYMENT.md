@@ -12,6 +12,7 @@ The home page at `/` is the static `home4/index.html` (assets in `public/home4/`
 
 ## Verification commands
 
+- `npm run home:css`: rebuild the home page's stylesheet after changing classes in `home4/index.html` or `public/home4/js/main.js`; commit the output.
 - `npm run images:optimize`: reproduce the five optimized WebP assets from their preserved PNG originals.
 - `npm run build`: compile and prerender the public site; fail on page errors, missing H1 headings or incorrect canonical URLs.
 - `npm run seo:check`: verify HTML without JavaScript, metadata, schema, routes, private headers and responsive layouts against a local production fixture.

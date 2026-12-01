@@ -84,6 +84,9 @@ html[data-theme="dark"] #root .marketing-page {
 #root .marketing-page .mk-contact a { color: inherit; }
 #root .marketing-page .mk-contact a:hover { color: var(--accent); }
 
+#root .marketing-sections + .mk-product { margin-top: clamp(3rem, 6vw, 5rem); }
+#root .marketing-page .mk-product ul { margin-top: 1.5rem; }
+
 /* Closing band */
 #root .marketing-cta { padding-block: clamp(5rem, 9vw, 8rem); background: #0a0a0a; color: #faf8f5; }
 html[data-theme="dark"] #root .marketing-cta { background: #15120f; }

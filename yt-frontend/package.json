@@ -14,6 +14,7 @@
     "seo:hosting": "node scripts/hosting-config.mjs",
     "seo:check": "node scripts/check-seo.mjs",
     "seo:performance": "node scripts/measure-performance.mjs",
+    "home:css": "npx --yes tailwindcss@3.4.17 -c home4/tailwind.config.cjs -i home4/tailwind.input.css -o public/home4/css/tailwind.css --minify",
     "postinstall": "node scripts/postinstall.mjs"
   },
   "dependencies": {

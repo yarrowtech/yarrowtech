@@ -24,7 +24,7 @@ export default function CareersPage() {
   return (
     <main className="careers-page">
       <Seo
-        title="Careers"
+        title="Careers in Software Development"
         description="Apply to join YarrowTech. Send us your details and resume to be considered for our engineering and software team."
         path="/careers"
       />

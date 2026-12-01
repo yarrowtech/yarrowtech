@@ -67,6 +67,10 @@ export default function Seo({
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
+      email: "yarrowtech@yarrowtech.in",
+      telephone: "+91-6293764220",
+      address: {"@type": "PostalAddress", "streetAddress": "3A, Bertram St, Esplanade", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "postalCode": "700087", "addressCountry": "IN"},
+      sameAs: ["https://www.linkedin.com/company/yarrowtech", "https://www.facebook.com/profile.php?id=61592776067969", "https://www.instagram.com/yarrowtech_official"],
       description:
         "YarrowTech is a software development company providing custom software, ERP, AI, web and mobile application solutions.",
     },

@@ -109,8 +109,7 @@ export default function Home2Footer() {
         >
           <span>© {new Date().getFullYear()} YarrowTech. All Rights Reserved.</span>
           <div className="footer-legal-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
           </div>
         </motion.div>
       </footer>

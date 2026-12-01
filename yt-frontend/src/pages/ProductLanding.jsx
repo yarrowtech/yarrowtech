@@ -11,6 +11,7 @@ const photo = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=c
 
 export const productPresentation = {
   "electronic-educare": {
+    seoTitle: "School ERP & LMS Software | EEC",
     title: "EEC", accent: "Electronic Educare",
     image: photo("1509062522246-3755977927d7"), alt: "A teacher and students in a school classroom", focus: "50% 30%",
     modules: ["Academic Management", "Student Information", "Online Learning", "Fees & Accounts", "Communication", "Reports & Analytics"],
@@ -22,6 +23,7 @@ export const productPresentation = {
     ],
   },
   "retail-management-system": {
+    seoTitle: "Retail Management Software | ERETAILMS",
     title: "ERETAILMS", accent: "Retail Management System",
     image: photo("1556742049-0cfed4f6a45d"), alt: "A shop assistant billing a customer at a retail checkout", focus: "50% 30%",
     modules: ["Product Management", "Inventory Tracking", "Sales & Billing", "Purchase & Vendors", "Staff Management", "Customer Management", "Reports & Analytics"],
@@ -33,9 +35,11 @@ export const productPresentation = {
     ],
   },
   "food-and-beverage-management-system": {
+    seoTitle: "Restaurant Management Software | EFNBMMS",
     title: "EFNBMMS", accent: "Food & Beverage Management System",
     image: photo("1577219491135-ce391730fb2c"), alt: "A chef plating a dish in a restaurant kitchen", focus: "50% 45%",
     demoLabel: "Request Demo",
+    seoDescription: "Restaurant ERP for orders, inventory, kitchen workflows, staff and business reports in cafes, cloud kitchens and food chains.",
     modules: ["Order Management", "Menu Management", "Inventory Control", "Kitchen Operations", "Staff Management", "Accounts & Billing", "Reports & Analytics"],
     highlights: [
       ["Used by", "Restaurants, cafes and cloud kitchens"],
@@ -45,6 +49,7 @@ export const productPresentation = {
     ],
   },
   esportm: {
+    seoTitle: "Sports Management Software | ESPORTM",
     title: "ESPORTM", accent: "Sports Management System",
     image: photo("1526232761682-d26e03ac148e"), alt: "A coach talking with a youth football team on the pitch",
     modules: ["Player Profiles", "Performance Metrics", "Health Tracking", "Coach Workflows", "Match Analysis", "Club Management", "Reports & Insights"],
@@ -115,7 +120,7 @@ export default function ProductLanding({ product }) {
 
   return (
     <main className="pl" ref={ref}>
-      <Seo title={product.shortName} description={product.description} path={path} breadcrumbs={crumbs} />
+      <Seo title={view.seoTitle} description={view.seoDescription || product.description} path={path} breadcrumbs={crumbs} />
 
       <section className="pl-hero">
         <div className="pl-wrap">
@@ -129,7 +134,7 @@ export default function ProductLanding({ product }) {
             <p className="pl-lead">{product.description}</p>
             <Actions product={product} demoLabel={view.demoLabel} />
           </div>
-          <figure className="pl-media"><img src={view.image} alt={view.alt} style={{ objectPosition: view.focus }} width="1800" height="1200" fetchPriority="high" /></figure>
+          <figure className="pl-media"><img src={view.image} srcSet={[640, 1100, 1800].map((w) => `${view.image.replace("w=1800", `w=${w}`)} ${w}w`).join(", ")} sizes="100vw" alt={view.alt} style={{ objectPosition: view.focus }} width="1800" height="1200" fetchPriority="high" /></figure>
         </div>
       </section>
 

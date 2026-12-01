@@ -30,10 +30,10 @@ export default function MarketingPage() {
   const valid = headings[group] && (!slug || service || article || industry);
   const title = service?.title || article?.title || industry?.title || headings[group] || 'Page Not Found';
   const descriptions = { services: 'Explore web, mobile, cloud, backend, AI, custom software and ERP development services from YarrowTech.', products: 'Explore YarrowTech software for education, retail, food and beverage, and sports management.', industries: 'Find YarrowTech software platforms for your industry and explore their capabilities.', blog: 'Practical guides to planning ERP projects and choosing business software.', 'case-studies': 'Learn about the availability of YarrowTech customer case studies and explore our product capabilities.', contact: 'Contact YarrowTech in Kolkata to discuss software development, ERP requirements or a product demonstration.' };
-  const description = service?.description || article?.description || (product ? `Explore ${product.shortName} for your industry. ${product.description}` : descriptions[group]);
+  const description = service?.description || article?.description || industry?.description || descriptions[group];
   const parentNames = { services: 'Services', products: 'Products', industries: 'Industries', blog: 'Blog', 'case-studies': 'Case Studies', contact: 'Contact' };
   const crumbs = slug ? [{ name: parentNames[group], path: `/${group}` }, { name: title, path: pathname }] : [{ name: title, path: pathname }];
-  const sections = service?.sections || article?.sections;
+  const sections = service?.sections || article?.sections || industry?.sections;
   const cards = group === 'services' ? services : group === 'products' ? products : group === 'industries' ? industries : articles;
   const schema = service ? { '@type': 'Service', name: title, description, provider: { '@id': 'https://yarrowtech.in/#organization' }, url: `https://yarrowtech.in${pathname}` } : article ? { '@type': 'Article', headline: title, description, author: { '@type': 'Organization', name: 'YarrowTech', url: 'https://yarrowtech.in/' }, mainEntityOfPage: `https://yarrowtech.in${pathname}` } : undefined;
 
@@ -42,7 +42,7 @@ export default function MarketingPage() {
   const lastWord = words.length > 1 ? words.pop() : '';
 
   return <main className="marketing-page">
-    <Seo title={valid ? title : 'Page Not Found'} description={description} path={pathname} noindex={!valid || group === 'case-studies'} breadcrumbs={valid ? crumbs : undefined} schema={schema} />
+    <Seo title={valid ? article?.seoTitle || title : 'Page Not Found'} description={description} path={pathname} noindex={!valid || group === 'case-studies'} breadcrumbs={valid ? crumbs : undefined} schema={schema} />
     <div className="mk-wrap">
       {valid && <Breadcrumbs items={crumbs} />}
       <p className="mk-eyebrow">{parentNames[group] || 'Error 404'}</p>
@@ -53,11 +53,7 @@ export default function MarketingPage() {
         {!valid ? <p>This page does not exist. <Link to="/">Go home</Link> or <Link to="/services">explore services</Link>.</p> : <>
           {sections && <div className="marketing-sections">{sections.map(([heading, body], i) => <section key={heading}><span className="marketing-step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h2>{heading}</h2><p>{body}</p></section>)}</div>}
           {!slug && ['services', 'products', 'industries', 'blog'].includes(group) && <div className="marketing-grid">{cards.map((item, i) => <article key={item.slug}><span className="mk-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h2><Link to={`/${group}/${item.slug}`}>{item.title || item.name}</Link></h2><p>{item.description || products.find(p => p.slug === item.productSlug)?.description}</p></div><span className="mk-arrow" aria-hidden="true">→</span></article>)}</div>}
-          {product && <>
-            <section className="mk-block"><h2>Software for your <em>operations</em></h2><p>{product.writeup}</p></section>
-            <section className="mk-block"><h2>Who it <em>supports</em></h2><ul>{product.audience.map(text => <li key={text}>{text}</li>)}</ul></section>
-            <section className="mk-block"><h2>Platform <em>capabilities</em></h2><div><ul>{product.features.map(text => <li key={text}>{text}</li>)}</ul><Link to={`/products/${product.slug}`}>Explore {product.shortName}</Link></div></section>
-          </>}
+          {product && <section className="mk-block mk-product"><h2>The platform for <em>your industry</em></h2><div><p>{product.description}</p><ul>{product.features.map(text => <li key={text}>{text}</li>)}</ul><Link to={`/products/${product.slug}`}>Explore {product.shortName}</Link></div></section>}
           {group === 'case-studies' && <section className="mk-block"><h2>Customer <em>stories</em></h2><div><p>We have not published customer case studies here yet. To discuss a relevant workflow, explore our product capabilities or contact our team for a demonstration.</p><Link to="/products">Explore our products</Link></div></section>}
           {group === 'contact' && <>
             <dl className="mk-contact">

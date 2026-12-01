@@ -44,7 +44,7 @@ export default function ProductsShowcase() {
             return (
               <li key={slug}>
                 <Link to={`/products/${slug}`} className="ps-card">
-                  <span className="ps-media"><img src={image} alt={alt} width="1400" height="1050" loading="lazy" /></span>
+                  <span className="ps-media"><img src={image} srcSet={[480, 800, 1200].map((w) => `${image.replace("w=1400", `w=${w}`)} ${w}w`).join(", ")} sizes="(min-width: 720px) 50vw, 100vw" alt={alt} width="1400" height="1050" loading="lazy" /></span>
                   <span className="ps-body">
                     <span>
                       <span className="ps-category">{industry}</span>

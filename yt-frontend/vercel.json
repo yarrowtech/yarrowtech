@@ -129,6 +129,10 @@
       "dest": "/careers/index.html"
     },
     {
+      "src": "/privacy",
+      "dest": "/privacy/index.html"
+    },
+    {
       "src": "/services/web-development",
       "dest": "/services/web-development/index.html"
     },

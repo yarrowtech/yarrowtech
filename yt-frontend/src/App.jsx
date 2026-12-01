@@ -538,6 +538,7 @@ import Home2Footer from "./pages/home2/Home2Footer";
 import HomeRedirect from "./components/HomeRedirect";
 import LoginPage from "./pages/LoginPage";
 import CareersPage from "./pages/CareersPage";
+import PrivacyPage from "./pages/PrivacyPage";
 
 /* ⭐ FLOATING CONTACT MENU */
 import PageTransition from "./components/PageTransition";
@@ -652,6 +653,8 @@ export default function App() {
           <Routes>
             {/* PUBLIC HOME – static page in home4/index.html */}
             <Route path="/" element={<HomeRedirect />} />
+
+            <Route path="/privacy" element={<><Header headerClass="header-landing" /><PrivacyPage /><Home2Footer /></>} />
 
             <Route
               path="/careers"
