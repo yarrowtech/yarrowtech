@@ -4,23 +4,18 @@ import Seo from '../components/Seo';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { services, industries, articles } from '../data/marketingContent';
 import { products } from '../data/productData';
-import planLaptop from '../assets/planlaptop.webp';
-import mobileArt from '../assets/mobile.webp';
-import cloudArt from '../assets/cloud.webp';
-import backendArt from '../assets/backend.webp';
-import aiArt from '../assets/aiagent.webp';
-import softwareArt from '../assets/software.webp';
-import erpArt from '../assets/result.webp';
 import './MarketingPage.css';
 
+// Same photos as the service rows on the home page.
+const photo = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
 const SERVICE_ART = {
-  'web-development': planLaptop,
-  'mobile-app-development': mobileArt,
-  'cloud-solutions': cloudArt,
-  'backend-engineering': backendArt,
-  'ai-solutions': aiArt,
-  'custom-software-development': softwareArt,
-  'erp-development': erpArt,
+  'web-development': photo('1517694712202-14dd9538aa97'),
+  'mobile-app-development': photo('1552664730-d307ca884978'),
+  'cloud-solutions': photo('1451187580459-43490279c0fa'),
+  'backend-engineering': photo('1518770660439-4636190af475'),
+  'ai-solutions': photo('1551288049-bebda4e38f71'),
+  'custom-software-development': photo('1600880292203-757bb62b4baf'),
+  'erp-development': photo('1460925895917-afdab827c52f'),
 };
 
 export default function MarketingPage() {
@@ -42,24 +37,40 @@ export default function MarketingPage() {
   const cards = group === 'services' ? services : group === 'products' ? products : group === 'industries' ? industries : articles;
   const schema = service ? { '@type': 'Service', name: title, description, provider: { '@id': 'https://yarrowtech.in/#organization' }, url: `https://yarrowtech.in${pathname}` } : article ? { '@type': 'Article', headline: title, description, author: { '@type': 'Organization', name: 'YarrowTech', url: 'https://yarrowtech.in/' }, mainEntityOfPage: `https://yarrowtech.in${pathname}` } : undefined;
 
+  // The last word of each title is set in the italic accent style.
+  const words = (valid ? title : 'Page Not Found').split(' ');
+  const lastWord = words.length > 1 ? words.pop() : '';
+
   return <main className="marketing-page">
     <Seo title={valid ? title : 'Page Not Found'} description={description} path={pathname} noindex={!valid || group === 'case-studies'} breadcrumbs={valid ? crumbs : undefined} schema={schema} />
-    {valid && <Breadcrumbs items={crumbs} />}
-    <div className={`marketing-hero${service ? ' has-art' : ''}`}>
-      <div className="marketing-hero-copy">
-        <h1>{valid ? title : 'Page Not Found'}</h1>
-        {valid && <p className="marketing-intro">{description}</p>}
+    <div className="mk-wrap">
+      {valid && <Breadcrumbs items={crumbs} />}
+      <p className="mk-eyebrow">{parentNames[group] || 'Error 404'}</p>
+      <h1>{words.join(' ')}{lastWord && <> <em>{lastWord}</em></>}</h1>
+      {valid && <p className="marketing-intro">{description}</p>}
+      {service && SERVICE_ART[service.slug] && <img className="marketing-hero-art" src={SERVICE_ART[service.slug]} alt="" width="1600" height="900" />}
+      <div className="mk-body">
+        {!valid ? <p>This page does not exist. <Link to="/">Go home</Link> or <Link to="/services">explore services</Link>.</p> : <>
+          {sections && <div className="marketing-sections">{sections.map(([heading, body], i) => <section key={heading}><span className="marketing-step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h2>{heading}</h2><p>{body}</p></section>)}</div>}
+          {!slug && ['services', 'products', 'industries', 'blog'].includes(group) && <div className="marketing-grid">{cards.map((item, i) => <article key={item.slug}><span className="mk-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h2><Link to={`/${group}/${item.slug}`}>{item.title || item.name}</Link></h2><p>{item.description || products.find(p => p.slug === item.productSlug)?.description}</p></div><span className="mk-arrow" aria-hidden="true">→</span></article>)}</div>}
+          {product && <>
+            <section className="mk-block"><h2>Software for your <em>operations</em></h2><p>{product.writeup}</p></section>
+            <section className="mk-block"><h2>Who it <em>supports</em></h2><ul>{product.audience.map(text => <li key={text}>{text}</li>)}</ul></section>
+            <section className="mk-block"><h2>Platform <em>capabilities</em></h2><div><ul>{product.features.map(text => <li key={text}>{text}</li>)}</ul><Link to={`/products/${product.slug}`}>Explore {product.shortName}</Link></div></section>
+          </>}
+          {group === 'case-studies' && <section className="mk-block"><h2>Customer <em>stories</em></h2><div><p>We have not published customer case studies here yet. To discuss a relevant workflow, explore our product capabilities or contact our team for a demonstration.</p><Link to="/products">Explore our products</Link></div></section>}
+          {group === 'contact' && <>
+            <dl className="mk-contact">
+              <div><dt>Email</dt><dd><a href="mailto:yarrowtech@yarrowtech.in">yarrowtech@yarrowtech.in</a></dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+916293764220">+91 6293764220</a></dd></div>
+              <div><dt>Office</dt><dd>3A, Bertram St, Esplanade, Kolkata</dd></div>
+            </dl>
+            <p className="mk-related">Tell us about your current process, intended users and the problem you want to solve.</p>
+          </>}
+          {article && <p className="mk-related">Related service: <Link to={`/services/${article.serviceSlug}`}>{services.find(item => item.slug === article.serviceSlug).title}</Link></p>}
+        </>}
       </div>
-      {service && SERVICE_ART[service.slug] && <img className="marketing-hero-art" src={SERVICE_ART[service.slug]} alt="" width="720" height="480" />}
     </div>
-    {!valid ? <p>This page does not exist. <Link to="/">Go home</Link> or <Link to="/services">explore services</Link>.</p> : <>
-      {sections && <div className="marketing-sections">{sections.map(([heading, body], i) => <section key={heading}><span className="marketing-step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h2>{heading}</h2><p>{body}</p></section>)}</div>}
-      {!slug && ['services', 'products', 'industries', 'blog'].includes(group) && <div className="marketing-grid">{cards.map(item => <article key={item.slug}><h2><Link to={`/${group}/${item.slug}`}>{item.title || item.name}</Link></h2><p>{item.description || products.find(p => p.slug === item.productSlug)?.description}</p></article>)}</div>}
-      {product && <><section><h2>Software for your operations</h2><p>{product.writeup}</p></section><section><h2>Who it supports</h2><ul>{product.audience.map(text => <li key={text}>{text}</li>)}</ul></section><section><h2>Platform capabilities</h2><ul>{product.features.map(text => <li key={text}>{text}</li>)}</ul><Link to={`/products/${product.slug}`}>Explore {product.shortName}</Link></section></>}
-      {group === 'case-studies' && <section><h2>Customer stories</h2><p>We have not published customer case studies here yet. To discuss a relevant workflow, explore our product capabilities or contact our team for a demonstration.</p><Link to="/products">Explore our products</Link></section>}
-      {group === 'contact' && <section><h2>Talk to our team</h2><p>Email: <a href="mailto:yarrowtech@yarrowtech.in">yarrowtech@yarrowtech.in</a></p><p>Phone: <a href="tel:+916293764220">+91 6293764220</a></p><p>3A, Bertram St, Esplanade, Kolkata</p><p>Tell us about your current process, intended users and the problem you want to solve.</p></section>}
-      {article && <p>Related service: <Link to={`/services/${article.serviceSlug}`}>{services.find(item => item.slug === article.serviceSlug).title}</Link></p>}
-      <section className="marketing-cta"><h2>Discuss your requirements</h2><p>Explore our platforms or arrange a demonstration with the YarrowTech team.</p><Link to="/request-demo">Request a demo</Link><Link to="/products">Explore products</Link></section>
-    </>}
+    {valid && <section className="marketing-cta"><div className="mk-wrap"><h2>Discuss your <em>requirements</em></h2><p>Explore our platforms or arrange a demonstration with the YarrowTech team.</p><div className="mk-actions"><Link to="/request-demo">Request a demo</Link><Link to="/products">Explore products</Link></div></div></section>}
   </main>;
 }

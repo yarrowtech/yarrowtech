@@ -108,8 +108,6 @@ html[data-theme="dark"] .light-faq-groups { border-color:#33312e; }
 .v2-footer-section a:focus-visible { outline-color:var(--yt-gold); }
 .v2-footer-section .footer-socials a { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
 .v2-footer-section .footer-info { overflow-wrap:anywhere; }
-.marketing-page.marketing-page { --mk-ink:var(--yt-ink); --mk-orange:var(--yt-brown); background:var(--yt-ivory); color-scheme:light; }
-.marketing-page.marketing-page a { color:var(--yt-brown); }
 .eec-page.eec-page { font-family:Inter,system-ui,sans-serif; color-scheme:light; }
 .eec-page.eec-page .eec-hero { background:var(--yt-ivory); }
 .eec-page.eec-page .eec-card { border-radius:20px; box-shadow:0 8px 28px #38221808; background:white; }
@@ -219,13 +217,6 @@ html[data-theme="dark"] .light-faq-groups { border-color:#33312e; }
 .contact-widget { display:flex; flex-direction:column; align-items:flex-end; }
 
 /* Light CTA band and 404 for inner pages */
-.marketing-page.marketing-page .marketing-cta { background:var(--yt-pale); color:var(--yt-ink); box-shadow:none; border:1px solid #ecd9a0; border-radius:20px; }
-.marketing-page.marketing-page .marketing-cta h2 { color:var(--yt-ink); }
-.marketing-page.marketing-page .marketing-cta p { color:var(--yt-ink); }
-.marketing-page.marketing-page .marketing-cta a:first-of-type { background:var(--yt-gold); color:var(--yt-ink); box-shadow:none; }
-.marketing-page.marketing-page .marketing-cta a:last-of-type { background:white; color:var(--yt-brown); border:1px solid #bda18c; }
-.not-found { padding:120px 24px; text-align:center; background:var(--yt-ivory); color:var(--yt-ink); min-height:60vh; }
-.not-found a { color:var(--yt-brown); }
 main.products-main { padding-top:64px; background:var(--yt-ivory); }
 
 /* Expertise: titles fixed, logos scroll horizontally */

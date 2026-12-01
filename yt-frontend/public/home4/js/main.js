@@ -368,6 +368,38 @@
     });
   }
 
+  /* ---------- Expertise: tool rows that scroll continuously ---------- */
+  function initToolMarquee() {
+    // With reduced motion the tools stay as a normal wrapped list.
+    if (reduceMotion) return;
+    const build = () => $$('#expertise .tool').map((t) => t.parentElement).filter((list, i, all) => all.indexOf(list) === i).forEach((list, row) => {
+      const originals = Array.from(list.children);
+      const box = document.createElement('div');
+      box.className = 'tool-marquee lg:col-span-8';
+      list.replaceWith(box);
+      box.appendChild(list);
+      list.classList.add('tool-track');
+      const copy = () => originals.forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        list.appendChild(clone);
+      });
+      // One half must be at least as wide as the screen, so no gap ever shows.
+      let sets = 1;
+      while (list.scrollWidth < Math.max(window.innerWidth, 1600) && sets < 20) { copy(); sets += 1; }
+      Array.from(list.children).forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        list.appendChild(clone);
+      });
+      // Same speed on every row (pixels per second); alternate rows run the other way.
+      list.style.animationDuration = (list.scrollWidth / 2 / 55) + 's';
+      if (row % 2) list.style.animationDirection = 'reverse';
+    });
+    // Measure after the web font has loaded.
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+  }
+
   /* ---------- Magnetic elements ---------- */
   function initMagnetic() {
     if (!animate || !finePointer) return;
@@ -674,6 +706,7 @@
   initHero();
   initScrollAnimations();
   initMarquee();
+  initToolMarquee();
   initMagnetic();
   initHoverReveal();
   initQuotes();

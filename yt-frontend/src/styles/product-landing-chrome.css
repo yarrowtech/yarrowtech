@@ -66,3 +66,31 @@ html[data-theme="dark"] #root .header-landing .logo-text { color: #d9a26e; }
 #root .efnbmms-signup-page :is(.ck-toggle, .ck-rules li, .ck-steps li span) { background: var(--lp-bg); border-color: var(--lp-line); }
 #root .efnbmms-signup-page :is(.ck-submit, .efnbmms-primary-btn) { border-radius: 999px; background: var(--lp-fg); color: var(--lp-bg); box-shadow: none; }
 #root .efnbmms-signup-page :is(.ck-submit, .efnbmms-primary-btn):hover:not(:disabled) { background: #9a5e28; color: #fff; }
+
+/* ---------- Login, register and password windows ---------- */
+#root .header-landing ~ .modal-overlay { background: rgba(10, 10, 10, .72); }
+#root .header-landing ~ .modal-overlay .modal.login-card { background: var(--lp-card); border: 1px solid var(--lp-line); border-radius: 1.5rem; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); color-scheme: inherit; font-family: "Inter Tight", system-ui, sans-serif; }
+#root .header-landing ~ .modal-overlay .modal.login-card::before { display: none; }
+#root .header-landing ~ .modal-overlay .login-card :is(h2, p, label, input, button) { font-family: "Inter Tight", system-ui, sans-serif; }
+#root .header-landing ~ .modal-overlay .login-card .modal-title { color: var(--lp-fg); font-size: 2rem; font-weight: 600; letter-spacing: -.035em; }
+#root .header-landing ~ .modal-overlay .login-card :is(.modal-subtitle, .divider span) { color: var(--lp-muted); }
+#root .header-landing ~ .modal-overlay .login-card :is(.modal-subtitle-link, .forgot-link, .login-footer span) { color: var(--lp-accent); }
+#root .header-landing ~ .modal-overlay .login-card label { color: var(--lp-muted); font: 400 .7rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; }
+#root .header-landing ~ .modal-overlay .login-card .modal-logo-circle { background: #faf8f5; border-color: var(--lp-line); }
+#root .header-landing ~ .modal-overlay .login-card :is(.input-group, .password-field, .modal-form > input) { background: var(--lp-bg) !important; border-color: var(--lp-line); }
+#root .header-landing ~ .modal-overlay .login-card :is(.input-group, .password-field, .modal-form > input):focus-within { border-color: var(--lp-copper); }
+#root .header-landing ~ .modal-overlay .login-card input { color: var(--lp-fg) !important; background: transparent !important; color-scheme: inherit; }
+#root .header-landing ~ .modal-overlay .login-card input::placeholder { color: var(--lp-muted); }
+#root .header-landing ~ .modal-overlay .login-card input:-webkit-autofill { -webkit-text-fill-color: var(--lp-fg); -webkit-box-shadow: 0 0 0 1000px var(--lp-bg) inset; }
+#root .header-landing ~ .modal-overlay .login-card :is(.eye-btn, .input-group svg, .modal-close) { color: var(--lp-muted); }
+#root .header-landing ~ .modal-overlay .login-card .modal-close { background: transparent; border-color: var(--lp-line); }
+#root .header-landing ~ .modal-overlay .login-card .submit-btn { background: linear-gradient(135deg, #a8662c, #824d1e); box-shadow: none; color: #fff; }
+#root .header-landing ~ .modal-overlay .login-card .divider::before, #root .header-landing ~ .modal-overlay .login-card .divider::after { border-color: var(--lp-line); }
+#root .header-landing ~ .modal-overlay .login-card .google-auth-disabled { background: var(--lp-bg); color: var(--lp-muted); }
+
+/* ---------- Page not found ---------- */
+#root .not-found { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 4rem 1.25rem; background: #faf8f5; color: #0a0a0a; text-align: center; font-family: "Inter Tight", system-ui, sans-serif; }
+html[data-theme="dark"] #root .not-found { background: #0a0a0a; color: #faf8f5; }
+#root .not-found h1 { margin: 0; color: inherit; font-family: inherit; font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+#root .not-found p { margin: 0; color: inherit; }
+#root .not-found a { color: #b87333; }

@@ -668,7 +668,7 @@ export default function App() {
               path="/login"
               element={
                 <>
-                  <Header headerClass="header-warm" openLogin />
+                  <Header headerClass="header-landing" openLogin />
                   <LoginPage />
                   <Home2Footer />
                 </>
@@ -678,7 +678,7 @@ export default function App() {
             <Route path="/products" element={<><Header headerClass="header-landing" /><ProductsPage /><Home2Footer /></>} />
 
             {["/services", "/services/:slug", "/industries", "/industries/:slug", "/blog", "/blog/:slug", "/case-studies", "/contact"].map(path => (
-              <Route key={path} path={path} element={<><Header headerClass="header-warm" /><MarketingPage /><Home2Footer /></>} />
+              <Route key={path} path={path} element={<><Header headerClass="header-landing" /><MarketingPage /><Home2Footer /></>} />
             ))}
 
             {/* SECTION ROUTES */}
