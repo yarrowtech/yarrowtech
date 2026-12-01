@@ -340,7 +340,17 @@ html.cursor-visible .cursor-dot, html.cursor-visible .cursor-ring { opacity: 1; 
 .eco-top { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
 .eco-num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .6rem; background: var(--eco-tint); color: var(--eco-text); font-size: .85rem; font-weight: 700; }
 .eco-industry { font: 500 .65rem "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--eco-text); }
-.eco-title { font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.eco-logo { display: flex; align-self: flex-start; align-items: center; max-width: 100%; margin-bottom: .15rem; }
+.eco-logo img { width: auto; height: 2.75rem; max-width: 100%; object-fit: contain; }
+.eco-logo .on-dark, .dark .eco-logo .on-light { display: none; }
+.dark .eco-logo .on-dark { display: block; }
+/* EEC sits on a white backing on the light theme */
+.eco-logo--chip { padding-block: .35rem; border-radius: .6rem; background: #fff; }
+.eco-logo--chip img { height: 2.05rem; }
+.dark .eco-logo--chip { background: transparent; }
+/* Logos in the scrolling product cards */
+.product-name { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+.product-name img { width: auto; height: 3.25rem; max-width: 100%; }
 .eco-name { margin: .15rem 0 .35rem; font-size: .82rem; font-weight: 600; line-height: 1.35; }
 .eco-line { font-size: .78rem; line-height: 1.55; color: var(--muted); }
 .eco-more { margin-top: auto; padding-top: .6rem; font-size: .78rem; font-weight: 600; color: var(--eco-text); }
@@ -495,11 +505,12 @@ select.field option { background: var(--bg); color: var(--fg); }
 .footer-list a { transition: color .3s; }
 .footer-list a:hover { color: var(--accent); }
 .footer-wordmark {
-  font-size: clamp(4.5rem, 21vw, 24rem); line-height: .78; letter-spacing: -.075em; font-weight: 700;
-  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--fg) 22%, transparent);
+  font-size: clamp(2rem, 10vw, 10rem); line-height: 1; letter-spacing: .01em; font-weight: 700; text-transform: uppercase; text-align: center; padding-bottom: 1.5rem;
+  /* Fill painted over the stroke hides the overlapping lines inside letters */
+  color: var(--bg); -webkit-text-stroke: 2px color-mix(in srgb, var(--fg) 22%, var(--bg)); paint-order: stroke fill;
   white-space: nowrap; user-select: none; transition: color .8s var(--ease);
 }
-.footer-wordmark:hover { color: color-mix(in srgb, var(--copper) 85%, transparent); }
+.footer-wordmark:hover { color: var(--copper); -webkit-text-stroke-color: var(--copper); }
 
 /* Legal prose */
 .prose-legal h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; margin: 3rem 0 1rem; }

@@ -1,0 +1,7 @@
+/* Size is set by the parent through --logo-height. */
+.product-logo { display: inline-flex; width: fit-content; max-width: 100%; vertical-align: middle; }
+#root .product-logo img { display: block; width: auto; height: var(--logo-height, 3rem); max-width: 100%; object-fit: contain; }
+#root .product-logo-theme-auto .product-logo-dark { display: none; }
+html[data-theme="dark"] #root .product-logo-theme-auto .product-logo-dark { display: block; }
+html[data-theme="dark"] #root .product-logo-theme-auto .product-logo-light { display: none; }
+html:not([data-theme="dark"]) #root .product-logo-theme-auto.product-logo-chip { padding: .5rem .75rem; border-radius: .75rem; background: #fff; }

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { products } from "../data/productData";
+import ProductLogo from "../components/ProductLogo";
 import "./ProductsShowcase.css";
 
 // Same copy and imagery as the product cards on the home page (home4/index.html).
@@ -47,7 +48,11 @@ export default function ProductsShowcase() {
                   <span className="ps-body">
                     <span>
                       <span className="ps-category">{industry}</span>
-                      <h2>{name}</h2>
+                      <h2>
+                        <ProductLogo slug={slug} theme="dark" />
+                        {/* The EEC artwork has no full name, so spell it out. */}
+                        {slug === "electronic-educare" ? <span> {name}</span> : null}
+                      </h2>
                       <span className="ps-description">{description}</span>
                     </span>
                     <span className="ps-arrow" aria-hidden="true">↗</span>

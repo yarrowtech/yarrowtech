@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
 import Seo from "../components/Seo";
 import { trackProductExploreClick } from "../services/productTracking";
+import ProductLogo from "../components/ProductLogo";
 import "./ProductLanding.css";
 
 // Product detail pages, styled after the home page (home4/index.html).
@@ -120,7 +121,10 @@ export default function ProductLanding({ product }) {
         <div className="pl-wrap">
           <Breadcrumbs items={crumbs} />
           <p className="pl-eyebrow">{product.category}</p>
-          <h1>{view.title} <em>{view.accent}</em></h1>
+          <h1>
+            <span className="pl-logo"><ProductLogo slug={product.slug} /></span>{" "}
+            <em>{view.accent}</em>
+          </h1>
           <div className="pl-hero-row">
             <p className="pl-lead">{product.description}</p>
             <Actions product={product} demoLabel={view.demoLabel} />

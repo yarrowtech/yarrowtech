@@ -73,7 +73,7 @@
           <svg class="moon h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
         <a href="/login" class="btn btn-ghost hidden sm:inline-flex">Log in</a>
-        <a href="#contact" class="btn btn-primary hidden sm:inline-flex lg:hidden xl:inline-flex" data-magnetic="0.25">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/request-demo" class="btn btn-primary hidden sm:inline-flex lg:hidden xl:inline-flex" data-magnetic="0.25">Get free demo <span class="arrow" aria-hidden="true">→</span></a>
         <button type="button" class="icon-btn lg:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
         </button>
@@ -100,7 +100,7 @@
         </div>
         <div class="flex flex-wrap gap-3">
           <a href="/login" class="btn btn-ghost">Log in</a>
-          <a href="#contact" class="btn btn-primary">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/request-demo" class="btn btn-primary">Get free demo <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -157,7 +157,7 @@
             <li class="eco-item eco-item--edu">
               <a href="/products/electronic-educare" class="eco-card">
                 <span class="eco-top"><span class="eco-num" aria-hidden="true">01</span><span class="eco-industry">Education</span></span>
-                <strong class="eco-title">EEC</strong>
+                <strong class="eco-logo eco-logo--chip"><img src="/home4/images/products/eec.webp" alt="EEC" width="410" height="209"></strong>
                 <span class="eco-name">Electronic Educare</span>
                 <span class="eco-line">School ERP + learning</span><span class="eco-line">Students • teachers • exams</span><span class="eco-line">Classes • reports</span>
                 <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
@@ -166,7 +166,7 @@
             <li class="eco-item eco-item--retail">
               <a href="/products/retail-management-system" class="eco-card">
                 <span class="eco-top"><span class="eco-num" aria-hidden="true">02</span><span class="eco-industry">Retail</span></span>
-                <strong class="eco-title">ERetailMS</strong>
+                <strong class="eco-logo"><img class="on-light" src="/home4/images/products/eretailms-light.webp" alt="eRetailms" width="720" height="221"><img class="on-dark" src="/home4/images/products/eretailms-dark.webp" alt="eRetailms" width="720" height="221"></strong>
                 <span class="eco-name">Retail Management System</span>
                 <span class="eco-line">Connected retail operations</span><span class="eco-line">Inventory • sales • vendors</span><span class="eco-line">Products • reports</span>
                 <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
@@ -175,7 +175,7 @@
             <li class="eco-item eco-item--fnb">
               <a href="/products/food-and-beverage-management-system" class="eco-card">
                 <span class="eco-top"><span class="eco-num" aria-hidden="true">03</span><span class="eco-industry">Food &amp; Beverage</span></span>
-                <strong class="eco-title">EFNBMMS</strong>
+                <strong class="eco-logo"><img class="on-light" src="/home4/images/products/efnbmms-light.webp" alt="eFnbmms" width="720" height="223"><img class="on-dark" src="/home4/images/products/efnbmms-dark.webp" alt="eFnbmms" width="720" height="223"></strong>
                 <span class="eco-name">Food &amp; Beverage Management System</span>
                 <span class="eco-line">Orders • menu • inventory</span><span class="eco-line">Staff • kitchen operations</span>
                 <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
@@ -184,7 +184,7 @@
             <li class="eco-item eco-item--sport">
               <a href="/products/esportm" class="eco-card">
                 <span class="eco-top"><span class="eco-num" aria-hidden="true">04</span><span class="eco-industry">Sports</span></span>
-                <strong class="eco-title">ESPORTM</strong>
+                <strong class="eco-logo"><img class="on-light" src="/home4/images/products/esportm-light.webp" alt="eSportm" width="720" height="235"><img class="on-dark" src="/home4/images/products/esportm-dark.webp" alt="eSportm" width="720" height="235"></strong>
                 <span class="eco-name">Sports Management System</span>
                 <span class="eco-line">Players • teams • matches</span><span class="eco-line">Performance analytics</span>
                 <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
@@ -387,7 +387,7 @@
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.14em] text-copper-300">Education</p>
-                <h3 class="mt-2 text-3xl font-semibold tracking-tight">Electronic Educare</h3>
+                <h3 class="product-name mt-2 text-3xl font-semibold tracking-tight"><img src="/home4/images/products/eec.webp" alt="EEC" width="410" height="209"><span>Electronic Educare</span></h3>
                 <p class="mt-2 max-w-sm text-[#A8A29B]">LMS and ERP in one digital campus connecting students, teachers, parents and administrators.</p>
               </div>
               <span class="mt-1 text-2xl text-copper-400 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
@@ -400,7 +400,7 @@
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.14em] text-copper-300">Retail</p>
-                <h3 class="mt-2 text-3xl font-semibold tracking-tight">ERETAILMS</h3>
+                <h3 class="product-name mt-2 text-3xl font-semibold tracking-tight"><img src="/home4/images/products/eretailms-dark.webp" alt="eRetailms" width="720" height="221"></h3>
                 <p class="mt-2 max-w-sm text-[#A8A29B]">Products, inventory, sales, vendors and employees in one platform with real-time insights.</p>
               </div>
               <span class="mt-1 text-2xl text-copper-400 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
@@ -413,7 +413,7 @@
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.14em] text-copper-300">Food &amp; Beverage</p>
-                <h3 class="mt-2 text-3xl font-semibold tracking-tight">EFNBMMS</h3>
+                <h3 class="product-name mt-2 text-3xl font-semibold tracking-tight"><img src="/home4/images/products/efnbmms-dark.webp" alt="eFnbmms" width="720" height="223"></h3>
                 <p class="mt-2 max-w-sm text-[#A8A29B]">Orders, inventory, kitchen workflows, staff and performance for restaurants, cafes and food chains.</p>
               </div>
               <span class="mt-1 text-2xl text-copper-400 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
@@ -426,7 +426,7 @@
             <div class="mt-5 flex items-start justify-between gap-4">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.14em] text-copper-300">Sports</p>
-                <h3 class="mt-2 text-3xl font-semibold tracking-tight">ESPORTM</h3>
+                <h3 class="product-name mt-2 text-3xl font-semibold tracking-tight"><img src="/home4/images/products/esportm-dark.webp" alt="eSportm" width="720" height="235"></h3>
                 <p class="mt-2 max-w-sm text-[#A8A29B]">Player discovery, performance analytics, health metrics and data-driven club decisions.</p>
               </div>
               <span class="mt-1 text-2xl text-copper-400 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
