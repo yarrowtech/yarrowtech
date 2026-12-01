@@ -4,6 +4,7 @@ import { X, Mail, PhoneCall, ClipboardList, Rocket } from "lucide-react";
 import API from "../services/api";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import toast from "react-hot-toast";
 
 const STEPS = [
   {
@@ -43,7 +44,9 @@ export default function RequestDemoForm({ onClose, showToast, currentUser }) {
   const [loading, setLoading] = useState(false);
 
   const toastFn =
-    typeof showToast === "function" ? showToast : (t, m) => console.log(t, m);
+    typeof showToast === "function"
+      ? showToast
+      : (t, m) => (t === "success" ? toast.success(m) : toast.error(m));
 
   useEffect(() => {
     setFormData((prev) => ({

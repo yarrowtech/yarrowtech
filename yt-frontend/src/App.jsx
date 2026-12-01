@@ -540,7 +540,7 @@ const About = lazy(() => import("./pages/about"));
 import ScrollProgress from "./components/ScrollProgress";
 import SectionRouteRedirect from "./components/SectionRouteRedirect";
 const Footer = lazy(() => import("./components/Footer"));
-import RequestDemoForm from "./components/RequestDemoForm";
+import RequestDemoPage from "./pages/RequestDemoPage";
 import Home2 from "./pages/home2/Home2";
 import Home2Footer from "./pages/home2/Home2Footer";
 import HomeRedirect from "./components/HomeRedirect";
@@ -894,16 +894,8 @@ export default function App() {
               path="/request-demo"
               element={
                 <>
-                  <Seo
-                    title="Request a Demo"
-                    description="Tell us about your project and we'll schedule a demo to show how YarrowTech can build your custom software or ERP solution."
-                    path="/request-demo"
-                  />
-                  <Header headerClass="header-warm" />
-                  <div style={{ paddingTop: "100px" }}>
-                    <h1 style={{ textAlign: "center", marginBottom: "24px" }}>Request a YarrowTech Demo</h1>
-                    <RequestDemoForm />
-                  </div>
+                  <Header headerClass="header-landing" />
+                  <RequestDemoPage />
                   <Home2Footer />
                 </>
               }

@@ -113,7 +113,8 @@
       <div class="hero-spotlight -z-10" aria-hidden="true"></div>
       <div class="hero-glow -z-20 -right-40 -top-40 h-[36rem] w-[36rem]" aria-hidden="true"></div>
 
-      <div class="wrap flex flex-1 flex-col justify-center pb-10 pt-32 sm:pt-36">
+      <div class="wrap hero-layout flex flex-1 flex-col justify-center pb-10 pt-32 sm:pt-36">
+        <div class="hero-copy">
         <div class="mb-8 flex flex-wrap items-center gap-3 sm:mb-10" data-hero-fade>
           <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>Now booking projects</span>
           <span class="eyebrow hidden sm:inline-flex">Product studio · Engineering partner</span>
@@ -128,15 +129,15 @@
           </span>
         </h1>
 
-        <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-end">
-          <p class="lead max-w-xl lg:col-span-5" data-hero-fade>
+        <div class="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-end xl:mt-10 xl:grid-cols-1 xl:gap-8">
+          <p class="lead max-w-xl lg:col-span-5 xl:col-span-1" data-hero-fade>
             Yarrowtech designs, builds and scales digital products — from our own SaaS platforms to custom software, cloud and AI solutions for teams that refuse to stand still.
           </p>
-          <div class="flex flex-wrap gap-3 lg:col-span-4" data-hero-fade>
+          <div class="flex flex-wrap gap-3 lg:col-span-4 xl:col-span-1" data-hero-fade>
             <a href="/products" class="btn btn-hero" data-magnetic data-cursor="Explore">Explore products <span class="arrow" aria-hidden="true">→</span></a>
-            <a href="/services" class="btn btn-ghost" data-magnetic>Our services</a>
+            <a href="/request-demo" class="btn btn-ghost" data-magnetic>Get free demo</a>
           </div>
-          <div class="hidden lg:col-span-3 lg:flex lg:justify-end">
+          <div class="hidden lg:col-span-3 lg:flex lg:justify-end xl:hidden">
             <a href="#about" class="relative grid h-32 w-32 place-items-center text-fg" data-magnetic="0.5" data-hero-scale aria-label="Scroll to introduction">
               <svg viewBox="0 0 100 100" class="spin-slow absolute inset-0 h-full w-full" aria-hidden="true">
                 <defs><path id="badgeCircle" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs>
@@ -148,6 +149,49 @@
             </a>
           </div>
         </div>
+        </div>
+
+        <nav class="eco" aria-label="Product ecosystem" data-hero-fade>
+          <p class="eco-hub"><strong>Yarrowtech</strong><b>Product ecosystem</b><span>4 industry platforms</span></p>
+          <ul class="eco-grid">
+            <li class="eco-item eco-item--edu">
+              <a href="/products/electronic-educare" class="eco-card">
+                <span class="eco-top"><span class="eco-num" aria-hidden="true">01</span><span class="eco-industry">Education</span></span>
+                <strong class="eco-title">EEC</strong>
+                <span class="eco-name">Electronic Educare</span>
+                <span class="eco-line">School ERP + learning</span><span class="eco-line">Students • teachers • exams</span><span class="eco-line">Classes • reports</span>
+                <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="eco-item eco-item--retail">
+              <a href="/products/retail-management-system" class="eco-card">
+                <span class="eco-top"><span class="eco-num" aria-hidden="true">02</span><span class="eco-industry">Retail</span></span>
+                <strong class="eco-title">ERetailMS</strong>
+                <span class="eco-name">Retail Management System</span>
+                <span class="eco-line">Connected retail operations</span><span class="eco-line">Inventory • sales • vendors</span><span class="eco-line">Products • reports</span>
+                <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="eco-item eco-item--fnb">
+              <a href="/products/food-and-beverage-management-system" class="eco-card">
+                <span class="eco-top"><span class="eco-num" aria-hidden="true">03</span><span class="eco-industry">Food &amp; Beverage</span></span>
+                <strong class="eco-title">EFNBMMS</strong>
+                <span class="eco-name">Food &amp; Beverage Management System</span>
+                <span class="eco-line">Orders • menu • inventory</span><span class="eco-line">Staff • kitchen operations</span>
+                <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="eco-item eco-item--sport">
+              <a href="/products/esportm" class="eco-card">
+                <span class="eco-top"><span class="eco-num" aria-hidden="true">04</span><span class="eco-industry">Sports</span></span>
+                <strong class="eco-title">ESPORTM</strong>
+                <span class="eco-name">Sports Management System</span>
+                <span class="eco-line">Players • teams • matches</span><span class="eco-line">Performance analytics</span>
+                <span class="eco-more">Explore platform <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
 
       <div class="wrap flex items-center justify-between border-t border-line py-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted" data-hero-fade>

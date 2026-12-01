@@ -1,0 +1,70 @@
+/* Standalone demo request page. The same form is also used in a popup, so every
+   rule is scoped to .demo-page; #root outranks the popup and site-wide styles. */
+#root .demo-page {
+  --bg: #faf8f5; --fg: #0a0a0a; --muted: #57524c; --line: rgba(10, 10, 10, .12); --card: #ffffff;
+  --accent: #9a5e28; --copper: #b87333; --ease: cubic-bezier(.76, 0, .24, 1);
+  padding: 128px 0 clamp(5rem, 9vw, 8rem); color: var(--fg); overflow-x: clip;
+  background: radial-gradient(900px 600px at 90% 0%, rgba(184, 115, 51, .18), transparent 65%), var(--bg);
+  font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.5;
+}
+html[data-theme="dark"] #root .demo-page {
+  --bg: #0a0a0a; --fg: #faf8f5; --muted: #a8a29b; --line: rgba(250, 248, 245, .13); --card: #151311; --accent: #d9a26e;
+}
+#root .demo-page :is(h1, h2, h3, h4, p) { margin: 0; text-align: left; color: var(--fg); font-family: inherit; }
+#root .demo-page-wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+#root .demo-page .demo-page-eyebrow {
+  display: flex; align-items: center; gap: .6rem; color: var(--muted);
+  font: 400 .75rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
+}
+#root .demo-page .demo-page-eyebrow::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--copper); }
+#root .demo-page h1 { margin-top: 1.5rem; font-size: clamp(2.8rem, 7.5vw, 7.5rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+#root .demo-page h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--copper); }
+#root .demo-page .demo-page-lead { max-width: 36rem; margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--muted); }
+
+/* Strip the popup chrome from the form container */
+#root .demo-page .page-wrapper { min-height: 0; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; background: transparent; }
+#root .demo-page .modal-box-demo { width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: visible; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+#root .demo-page .modal-box-demo::before { display: none; }
+#root .demo-page .modal-demo-body { overflow: visible; }
+#root .demo-page .two-column-demo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+
+/* Form card */
+#root .demo-page .demo-form-side { padding: clamp(1.5rem, 4vw, 3rem); background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; }
+#root .demo-page .modal-title { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
+#root .demo-page .modal-subtitle { margin: .5rem 0 2rem; font-size: 1rem; color: var(--muted); }
+#root .demo-page .demo-form { gap: 1.5rem; }
+#root .demo-page .demo-form :is(input, textarea) {
+  min-height: 3.25rem; padding: .7rem 0; background: transparent; color: var(--fg); font: 400 1.1rem "Inter Tight", system-ui, sans-serif;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; transition: border-color .3s;
+}
+#root .demo-page .demo-form textarea { min-height: 7rem; }
+#root .demo-page .demo-form :is(input, textarea)::placeholder { color: var(--muted); }
+#root .demo-page .demo-form :is(input, textarea):focus { outline: none; border-bottom-color: var(--copper); box-shadow: 0 1px 0 0 var(--copper); }
+#root .demo-page .demo-form input:-webkit-autofill { -webkit-text-fill-color: var(--fg); -webkit-box-shadow: 0 0 0 1000px var(--card) inset; }
+
+#root .demo-page .form-action-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+#root .demo-page :is(.primary-btn, .secondary-btn) {
+  flex: 0 0 auto; min-height: 3.25rem; padding: 0 2rem; border-radius: 999px; box-shadow: none;
+  font: 600 1rem "Inter Tight", system-ui, sans-serif; cursor: pointer; transition: transform .4s var(--ease), border-color .3s, color .3s;
+}
+#root .demo-page .primary-btn { border: 0; color: #fff; background: linear-gradient(135deg, #a8662c, #824d1e); box-shadow: 0 12px 28px -10px rgba(154, 94, 40, .65); }
+#root .demo-page .primary-btn:hover:not(:disabled) { transform: translateY(-2px); }
+#root .demo-page .primary-btn:disabled { opacity: .55; cursor: not-allowed; }
+#root .demo-page .secondary-btn { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+#root .demo-page .secondary-btn:hover { border-color: var(--copper); color: var(--accent); background: transparent; }
+#root .demo-page :is(button):focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+/* Process steps */
+#root .demo-page .demo-info-side { display: block; padding: 0; background: transparent; border: 0; counter-reset: step; }
+#root .demo-page .demo-info-side::before { display: none; }
+#root .demo-page .info-title { font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+#root .demo-page .info-sub { margin: .75rem 0 2rem; font-size: 1rem; color: var(--muted); }
+#root .demo-page .info-step { display: flex; gap: 1.25rem; margin: 0; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+#root .demo-page .info-step:last-child { border-bottom: 1px solid var(--line); }
+#root .demo-page .info-icon { width: 2.75rem; height: 2.75rem; background: transparent; border: 1px solid var(--line); color: var(--accent); }
+#root .demo-page .info-step h4 { font-size: 1.35rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+#root .demo-page .info-step p { margin-top: .35rem; font-size: 1rem; color: var(--muted); }
+
+@media (max-width: 900px) { #root .demo-page .two-column-demo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { #root .demo-page :is(.primary-btn, .secondary-btn) { width: 100%; } }
