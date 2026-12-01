@@ -15,7 +15,7 @@ export const productPresentation = {
     image: photo("1509062522246-3755977927d7"), alt: "A teacher and students in a school classroom", focus: "50% 30%",
     modules: ["Academic Management", "Student Information", "Online Learning", "Fees & Accounts", "Communication", "Reports & Analytics"],
     highlights: [
-      ["Used by", "Schools, coaching centers and training institutes"],
+      ["Used by", "Schools"],
       ["All-in-one", "ERP and LMS platform"],
       ["Secure & scalable", "For growing institutions"],
       ["Accessible anywhere", "On web and mobile"],
