@@ -396,6 +396,10 @@ html.cursor-visible .cursor-dot, html.cursor-visible .cursor-ring { opacity: 1; 
   .hero-headline .line-mask:nth-child(2) { padding-left: 5vw; }
 }
 
+/* ---------- Expertise ---------- */
+.tool { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1.1rem .5rem .5rem; border: 1px solid var(--line); border-radius: 999px; }
+.tool img { width: 2rem; height: 2rem; padding: .3rem; border-radius: 50%; background: #fff; object-fit: contain; }
+
 /* ---------- Split text ---------- */
 .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .split-inner { display: inline-block; }

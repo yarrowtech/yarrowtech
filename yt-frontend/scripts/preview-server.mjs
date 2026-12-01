@@ -18,7 +18,7 @@ export async function startPreview() {
     let status = 200;
     if (pathname === '/') file = path.join(dist, 'home4', 'index.html');
     else if (publicRoutes.includes(pathname)) file = path.join(dist, pathname.slice(1), 'index.html');
-    else if (/^\/(admin|manager|techlead|client|product-user)(\/|$)/.test(pathname) || /^\/efnbmms\/(signup|vendor\/signup)$/.test(pathname) || /^\/(login|home-previous)$/.test(pathname)) {
+    else if (/^\/(admin|manager|techlead|client|product-user)(\/|$)/.test(pathname) || /^\/efnbmms\/(signup|vendor\/signup)$/.test(pathname) || pathname === '/login') {
       file = path.join(dist, 'app-shell.html');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     } else {

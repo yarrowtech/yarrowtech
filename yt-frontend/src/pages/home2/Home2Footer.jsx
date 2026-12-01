@@ -47,8 +47,8 @@ export default function Home2Footer() {
               <a href="/">Home</a>
               <a href="/services">Services</a>
               <a href="/products">Products</a>
-              <a href="/home-previous#expertise">Expertise</a>
-              <a href="/home-previous#about">About</a>
+              <a href="/#expertise">Expertise</a>
+              <a href="/#about">About</a>
               <a href="/industries">Industries</a>
               <a href="/blog">Guides</a>
               <a href="/case-studies">Case Studies</a>

@@ -188,8 +188,9 @@ import "./CareerForm.css";
 import { Upload, X } from "lucide-react";
 import axios from "axios";
 
-const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "http://localhost:5000")
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
 
 export default function CareerForm({ open, onClose, showToast, currentUser }) {
   const [formData, setFormData] = useState({

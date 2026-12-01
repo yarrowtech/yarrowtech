@@ -528,23 +528,16 @@ import { lazyPage } from "./utils/lazyPage";
 const MarketingPage = lazyPage(() => import("./pages/MarketingPage"));
 const ProductsPage = lazyPage(() => import("./pages/ProductsPage"));
 import Header from "./components/Header";
-const Hero = lazy(() => import("./components/Hero"));
-const Service = lazy(() => import("./pages/services"));
-const Products = lazy(() => import("./pages/products"));
 const ProductDetailsPage = lazyPage(() => import("./pages/ProductDetailsPage"));
 const EfnbmmsSignupPage = lazy(() => import("./pages/EfnbmmsSignupPage"));
 const EfnbmmsVendorSignupPage = lazy(() => import("./pages/EfnbmmsVendorSignupPage"));
-const Expertise = lazy(() => import("./pages/expertise"));
-const FAQ = lazy(() => import("./pages/faq"));
-const About = lazy(() => import("./pages/about"));
 import ScrollProgress from "./components/ScrollProgress";
 import SectionRouteRedirect from "./components/SectionRouteRedirect";
-const Footer = lazy(() => import("./components/Footer"));
 import RequestDemoPage from "./pages/RequestDemoPage";
-import Home2 from "./pages/home2/Home2";
 import Home2Footer from "./pages/home2/Home2Footer";
 import HomeRedirect from "./components/HomeRedirect";
 import LoginPage from "./pages/LoginPage";
+import CareersPage from "./pages/CareersPage";
 
 /* ⭐ FLOATING CONTACT MENU */
 import PageTransition from "./components/PageTransition";
@@ -613,30 +606,6 @@ import "./App.css";
 import "./styles/Admin.css";
 
 /* =======================
-   HOME PAGE
-======================= */
-function Home() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, []);
-
-  return (
-    <>
-      {/* Legacy alternate homepage — kept reachable but not indexed
-          separately from the real homepage at "/". */}
-      <Seo title="Home (classic)" path="/home-classic" noindex />
-      <Hero />
-      <Service />
-      <Products />
-      <Expertise />
-      <FAQ />
-      <About />
-      <Footer />
-    </>
-  );
-}
-
-/* =======================
    CONTACT MENU WRAPPER
 ======================= */
 function ContactMenuWrapper() {
@@ -685,12 +654,12 @@ export default function App() {
             <Route path="/" element={<HomeRedirect />} />
 
             <Route
-              path="/home-previous"
+              path="/careers"
               element={
                 <>
-                  <Header headerClass="header-warm" />
-                  <Home2 />
-                  <ScrollProgress />
+                  <Header headerClass="header-landing" />
+                  <CareersPage />
+                  <Home2Footer />
                 </>
               }
             />
@@ -702,17 +671,6 @@ export default function App() {
                   <Header headerClass="header-warm" openLogin />
                   <LoginPage />
                   <Home2Footer />
-                </>
-              }
-            />
-
-            <Route
-              path="/home-classic"
-              element={
-                <>
-                  <Header />
-                  <Home />
-                  <ScrollProgress />
                 </>
               }
             />

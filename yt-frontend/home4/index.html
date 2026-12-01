@@ -20,12 +20,10 @@
   <meta name="twitter:image" content="https://yarrowtech.in/og-image.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yarrowtech.in/#organization","name":"YarrowTech","url":"https://yarrowtech.in","logo":"https://yarrowtech.in/favicon.png","description":"YarrowTech is a software development company providing custom software, ERP, AI, web and mobile application solutions."},{"@type":"WebSite","@id":"https://yarrowtech.in/#website","name":"YarrowTech","url":"https://yarrowtech.in","publisher":{"@id":"https://yarrowtech.in/#organization"}}]}</script>
   <script>
-    // Password reset emails and old section links point at "/".
+    // Password reset emails point at "/".
     function forwardOldLinks() {
       var l = window.location;
       if (new URLSearchParams(l.search).has('resetToken')) return l.replace('/login' + l.search);
-      var to = { '#expertise': '/home-previous#expertise', '#faq': '/home-previous#faq' }[l.hash];
-      if (to) l.replace(to);
     }
     window.addEventListener('hashchange', forwardOldLinks);
     forwardOldLinks();
@@ -63,7 +61,7 @@
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#products" class="nav-link">Products</a></li>
-          <li><a href="mailto:yarrowtech@yarrowtech.in?subject=Careers%20at%20Yarrowtech" class="nav-link">Careers</a></li>
+          <li><a href="/careers" class="nav-link">Careers</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -89,7 +87,7 @@
           <li class="overflow-hidden"><a href="#about" class="mobile-link" data-menu-item><span class="mobile-num">02</span>About</a></li>
           <li class="overflow-hidden"><a href="#services" class="mobile-link" data-menu-item><span class="mobile-num">03</span>Services</a></li>
           <li class="overflow-hidden"><a href="#products" class="mobile-link" data-menu-item><span class="mobile-num">04</span>Products</a></li>
-          <li class="overflow-hidden"><a href="mailto:yarrowtech@yarrowtech.in?subject=Careers%20at%20Yarrowtech" class="mobile-link" data-menu-item><span class="mobile-num">05</span>Careers</a></li>
+          <li class="overflow-hidden"><a href="/careers" class="mobile-link" data-menu-item><span class="mobile-num">05</span>Careers</a></li>
           <li class="overflow-hidden"><a href="#contact" class="mobile-link" data-menu-item><span class="mobile-num">06</span>Contact</a></li>
         </ul>
       </nav>
@@ -235,7 +233,6 @@
               Yarrowtech is a technology company that <span class="serif-accent">designs, builds and scales</span> software people rely on every day. We pair our own product platforms with hands-on engineering services — so ideas move from whiteboard to production, and keep getting better after launch.
             </p>
             <div class="mt-12 flex flex-wrap items-center gap-6" data-reveal>
-              <a href="/home-previous#about" class="btn btn-ghost" data-magnetic>Our story <span class="arrow" aria-hidden="true">→</span></a>
               <p class="max-w-sm text-muted">One team across strategy, design, engineering and support — accountable from day one to day one thousand.</p>
             </div>
           </div>
@@ -549,6 +546,177 @@
         </div>
       </div>
     </section>
+    <!-- ============ EXPERTISE ============ -->
+    <section id="expertise" class="border-t border-line py-24 sm:py-36" aria-labelledby="expertise-title">
+      <div class="wrap">
+        <p class="eyebrow">(07) Our expertise</p>
+        <h2 id="expertise-title" class="display-md mb-12 mt-6" data-split>Tools we <span class="serif-accent">build with</span></h2>
+        <div class="border-b border-line">
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">Frontend Development</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy">React</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="" width="24" height="24" loading="lazy">Next.js</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" width="24" height="24" loading="lazy">Tailwind CSS</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="" width="24" height="24" loading="lazy">Angular</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" width="24" height="24" loading="lazy">Vue.js</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" width="24" height="24" loading="lazy">JavaScript</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" width="24" height="24" loading="lazy">Bootstrap</li>
+            </ul>
+          </div>
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">Backend Engineering</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" width="24" height="24" loading="lazy">Node.js</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="" width="24" height="24" loading="lazy">Express.js</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="" width="24" height="24" loading="lazy">Django</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="" width="24" height="24" loading="lazy">Flask</li>
+            </ul>
+          </div>
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">App Development</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" width="24" height="24" loading="lazy">Flutter</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="" width="24" height="24" loading="lazy">Kotlin</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" width="24" height="24" loading="lazy">React Native</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" alt="" width="24" height="24" loading="lazy">Swift</li>
+            </ul>
+          </div>
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">Database Systems</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" width="24" height="24" loading="lazy">MongoDB</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" width="24" height="24" loading="lazy">MySQL</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="" width="24" height="24" loading="lazy">Firebase</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="24" height="24" loading="lazy">PostgreSQL</li>
+            </ul>
+          </div>
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">Cloud &amp; DevOps</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" width="24" height="24" loading="lazy">AWS</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" width="24" height="24" loading="lazy">Docker</li>
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" width="24" height="24" loading="lazy">GitHub</li>
+            </ul>
+          </div>
+          <div class="grid gap-5 border-t border-line py-8 lg:grid-cols-12 lg:items-center" data-reveal>
+            <h3 class="text-2xl font-semibold tracking-tight sm:text-3xl lg:col-span-4">UI/UX &amp; Design</h3>
+            <ul class="flex flex-wrap gap-3 lg:col-span-8">
+              <li class="tool"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" width="24" height="24" loading="lazy">Figma</li>
+              <li class="tool"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Adobe_XD_CC_icon.svg" alt="" width="24" height="24" loading="lazy">Adobe XD</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="border-t border-line py-24 sm:py-36" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="eyebrow">(08) FAQ</p>
+        <h2 id="faq-title" class="display-md mt-6" data-split>A little clarity <span class="serif-accent">before we begin</span></h2>
+        <p class="lead mb-8 mt-6 max-w-xl" data-reveal>Answers about products, services and ongoing support.</p>
+          <div class="grid gap-4 py-8 lg:grid-cols-12">
+            <h3 class="eyebrow self-start pt-5 lg:col-span-4">Products</h3>
+            <div class="border-b border-line lg:col-span-8">
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Which products are available from YarrowTech?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Our product ecosystem includes EEC, ERETAILMS, EFNBMMS, and ESPORTM for education, retail, food and beverage, and sports management.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can any business or organization use your products?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Our products are built for real business use and can be adapted for schools, retail stores, restaurants, food businesses, sports clubs, academies, and growing organizations.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Who can use Electronic Educare?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Electronic Educare is useful for schools, colleges, coaching institutes, training centers, teachers, students, parents, and administrators who need one platform for learning and campus management.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Who can use ERETAILMS?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Retail shops, supermarkets, distributors, wholesalers, franchise stores, and product-based businesses can use it to manage inventory, billing, vendors, employees, and daily sales.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Who can use EFNBMMS?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Restaurants, cafes, cloud kitchens, bakeries, hotels, and food chains can use it to manage orders, inventory, kitchen workflows, menu operations, financial tracking, and ERP-level business visibility.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Who can use ESPORTM?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">ESPORTM is designed for sports academies, clubs, coaches, players, tournament organizers, and sports institutions that need player profiles, performance tracking, and data-driven management.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can your products be customized for my company?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We can customize modules, dashboards, user roles, reports, branding, workflows, and integrations based on how your company operates.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can users access your products from anywhere?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Our products can be deployed as web-based platforms so authorized users can access them from office, home, or field locations using a secure login.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Do your products support different user roles?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Products can include role-based access for admins, managers, staff, clients, students, parents, coaches, players, or other users depending on the product.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can reports and analytics be included in the products?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We can add dashboards, charts, financial summaries, attendance reports, inventory reports, performance analytics, and other business insights.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can your products manage payments or invoices?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Payment tracking, invoice generation, due reminders, transaction history, and payment summaries can be added based on the product requirement.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can we use only selected modules from a product?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. You do not need to use every module. We can provide only the modules your organization needs and expand the system later when required.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Are your products suitable for small businesses?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Our products can be configured for small teams and growing businesses, then scaled with more users, branches, modules, and reports as operations expand.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can your products be used by multiple branches?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. Multi-branch support can be added for schools, retail chains, restaurants, academies, and organizations that need centralized control with branch-level access.</p>
+              </details>
+            </div>
+          </div>
+          <div class="grid gap-4 py-8 lg:grid-cols-12">
+            <h3 class="eyebrow self-start pt-5 lg:col-span-4">Services</h3>
+            <div class="border-b border-line lg:col-span-8">
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">What services does YarrowTech provide?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">We provide website development, mobile app development, ERP systems, custom software, cloud solutions, backend engineering, UI/UX design, and AI-powered business systems.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can you build a custom ERP for my business?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We build custom ERP platforms based on your workflow, including modules for clients, projects, payments, inventory, employees, reporting, and role-based dashboards.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Do you create both web and mobile applications?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We create responsive websites, web applications, admin portals, and mobile apps with a focus on performance, usability, and long-term scalability.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can AI features be added to our software?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We can add AI-driven automation, analytics, chat support, recommendations, document processing, and smart workflow assistance depending on your business needs.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">How does the project development process work?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">We start by understanding your requirements, then plan the features, design the user experience, develop the system, test it carefully, and support deployment.</p>
+              </details>
+            </div>
+          </div>
+          <div class="grid gap-4 py-8 lg:grid-cols-12">
+            <h3 class="eyebrow self-start pt-5 lg:col-span-4">Support</h3>
+            <div class="border-b border-line lg:col-span-8">
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Can product data be migrated from our old system?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. If you already have data in spreadsheets or another system, we can help migrate important records such as users, products, inventory, students, orders, or clients.</p>
+              </details>
+              <details class="border-t border-line">
+                <summary class="flex items-center justify-between gap-5 py-5"><span class="acc-title text-lg font-medium tracking-tight sm:text-xl">Do you provide support after project delivery?</span><span class="acc-icon icon-btn shrink-0" aria-hidden="true">+</span></summary>
+                <p class="max-w-2xl pb-6 text-muted">Yes. We can provide maintenance, feature upgrades, bug fixes, performance improvements, hosting support, and ongoing technical guidance after launch.</p>
+              </details>
+            </div>
+          </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -565,8 +733,10 @@
           <div>
             <h2 class="footer-heading">Company</h2>
             <ul class="footer-list">
-              <li><a href="/home-previous#about">About</a></li>
-              <li><a href="mailto:yarrowtech@yarrowtech.in?subject=Careers%20at%20Yarrowtech">Careers</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#expertise">Expertise</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="/careers">Careers</a></li>
               <li><a href="/contact">Contact</a></li>
             </ul>
           </div>

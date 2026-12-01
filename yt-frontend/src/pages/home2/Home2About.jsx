@@ -1,6 +1,0 @@
-import React from "react";
-import { Lightbulb, Users, ShieldCheck, Handshake, Settings, Gem } from "lucide-react";
-const values = [[Lightbulb,'Purposeful innovation','Technology shaped around useful business outcomes.'],[Users,'People first','Your team and workflows guide our design.'],[ShieldCheck,'Quality and reliability','Careful development and testing at each stage.'],[Handshake,'Clear communication','Shared requirements and visibility as work progresses.'],[Settings,'Room to grow','Software that can evolve with your operations.'],[Gem,'Continuous improvement','Refining products through feedback and learning.']];
-export default function Home2About() {
- return <section id="about" className="light-section light-about"><div className="light-shell"><div className="about-intro"><div><p className="light-kicker">About YarrowTech</p><h2>Practical technology.<br />A shared ambition.</h2></div><p>We are a team of engineers, designers and technology strategists building custom software, ERP systems, and web and mobile applications. Our mission is to help organizations simplify operations and grow with technology built around their needs.</p></div><div className="light-values">{values.map(([Icon,title,description]) => <article key={title}><Icon size={24} aria-hidden="true" /><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>;
-}

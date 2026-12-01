@@ -10,7 +10,6 @@ import toast from "react-hot-toast";
 
 import "./Header.css";
 import logo from "../assets/logo.png";
-import CareerForm from "../components/CareerForm";
 import ContactPage from "../pages/contact";
 import RequestDemoForm from "../components/RequestDemoForm";
 import ThemeToggle from "../components/ThemeToggle";
@@ -31,7 +30,7 @@ const NAV_LINKS = [
   { label: "Expertise", hash: "#expertise" },
   { label: "About", hash: "#about" },
   { label: "FAQ", hash: "#faq" },
-  { label: "Career", hash: "#career" },
+  { label: "Career", hash: "#career", path: "/careers" },
 ];
 
 export default function Header({ headerClass = "", openLogin = false }) {
@@ -44,7 +43,6 @@ export default function Header({ headerClass = "", openLogin = false }) {
 
   const [showLogin, setShowLogin] = useState(() => openLogin && !localStorage.getItem("token"));
   const [showRegister, setShowRegister] = useState(false);
-  const [showCareer, setShowCareer] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
   const [showRequestDemo, setShowRequestDemo] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -414,7 +412,7 @@ export default function Header({ headerClass = "", openLogin = false }) {
     setMenuOpen(false);
 
     if (hash === "#career") {
-      requireLoginFor(() => setShowCareer(true));
+      navigate("/careers");
       return;
     }
 
@@ -429,7 +427,7 @@ export default function Header({ headerClass = "", openLogin = false }) {
     }
 
     setActiveHash(hash);
-    if (!scrollToSection(hash.slice(1))) navigate(`/home-previous${hash}`);
+    if (!scrollToSection(hash.slice(1))) window.location.assign(`/${hash}`);
   };
 
   const modalAnim = {
@@ -501,7 +499,7 @@ export default function Header({ headerClass = "", openLogin = false }) {
             {NAV_LINKS.map((item) => (
               <a
                 key={item.label}
-                href={item.path || (item.hash ? `/home-previous${item.hash}` : "/")}
+                href={item.path || `/${item.hash}`}
                 onClick={item.path ? (event) => { event.preventDefault(); setMenuOpen(false); navigate(item.path); } : (event) => handleNav(event, item.hash)}
                 className={`nav-link ${activeHash === item.hash ? "active" : ""}`}
               >
@@ -868,13 +866,6 @@ export default function Header({ headerClass = "", openLogin = false }) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <CareerForm
-        open={showCareer}
-        onClose={() => setShowCareer(false)}
-        showToast={showToastMessage}
-        currentUser={user}
-      />
 
       <ContactPage
         open={showContactModal}

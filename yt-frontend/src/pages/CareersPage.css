@@ -1,0 +1,62 @@
+/* The application form is also styled as a popup, so every rule here is scoped
+   to .careers-page; #root outranks the popup and site-wide styles. */
+#root .careers-page {
+  --bg: #faf8f5; --fg: #0a0a0a; --muted: #57524c; --line: rgba(10, 10, 10, .12); --card: #ffffff;
+  --accent: #9a5e28; --copper: #b87333;
+  min-height: 80vh; padding: 128px 0 clamp(5rem, 9vw, 8rem); color: var(--fg); overflow-x: clip;
+  background: radial-gradient(900px 600px at 90% 0%, rgba(184, 115, 51, .18), transparent 65%), var(--bg);
+  font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.5;
+}
+html[data-theme="dark"] #root .careers-page {
+  --bg: #0a0a0a; --fg: #faf8f5; --muted: #a8a29b; --line: rgba(250, 248, 245, .13); --card: #151311; --accent: #d9a26e;
+}
+#root .careers-page :is(h1, h2, p) { margin: 0; text-align: left; color: var(--fg); font-family: inherit; }
+#root .careers-wrap {
+  display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start;
+  width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+#root .careers-page .careers-eyebrow {
+  display: flex; align-items: center; gap: .6rem; color: var(--muted);
+  font: 400 .75rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
+}
+#root .careers-page .careers-eyebrow::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--copper); }
+#root .careers-page h1 { margin-top: 1.5rem; font-size: clamp(2.8rem, 6.5vw, 6.5rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+#root .careers-page h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--copper); }
+#root .careers-page .careers-lead { max-width: 34rem; margin-top: 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--muted); }
+
+/* Turn the popup into an in-page card */
+#root .careers-page .modal-overlay { position: static; inset: auto; display: block; padding: 0; overflow: visible; background: none; backdrop-filter: none; animation: none; z-index: auto; }
+#root .careers-page :is(.modal-box-career, .careers-done) {
+  width: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(1.5rem, 4vw, 3rem); overflow: visible;
+  background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; box-shadow: none; animation: none;
+}
+#root .careers-page .modal-box-career::before, #root .careers-page .close-btn { display: none; }
+#root .careers-page :is(.modal-title, .careers-done h2) { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; color: var(--fg); }
+#root .careers-page :is(.modal-subtitle, .careers-done p) { margin: .5rem 0 2rem; font-size: 1rem; color: var(--muted); }
+#root .careers-page .careers-done a { color: var(--accent); }
+#root .careers-page .career-form { gap: 1.25rem; }
+#root .careers-page .form-group label { font: 400 .75rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); }
+#root .careers-page .form-group :is(input, textarea) {
+  min-height: 3rem; padding: .6rem 0; background: transparent; color: var(--fg); font: 400 1.05rem "Inter Tight", system-ui, sans-serif;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+#root .careers-page .form-group textarea { min-height: 6.5rem; }
+#root .careers-page .form-group :is(input, textarea)::placeholder { color: var(--muted); }
+#root .careers-page .form-group :is(input, textarea):focus { outline: none; border-bottom-color: var(--copper); box-shadow: 0 1px 0 0 var(--copper); }
+#root .careers-page .form-group input:-webkit-autofill { -webkit-text-fill-color: var(--fg); -webkit-box-shadow: 0 0 0 1000px var(--card) inset; }
+/* The file picker is visually hidden but stays reachable by keyboard */
+#root .careers-page label.file-input-label { min-height: 3.5rem; border: 1px dashed var(--copper); border-radius: 1rem; color: var(--fg); background: transparent; cursor: pointer; }
+#root .careers-page label.file-input-label input { display: block; position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
+#root .careers-page label.file-input-label:focus-within { outline: 2px solid var(--copper); outline-offset: 3px; }
+#root .careers-page .form-action-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+#root .careers-page :is(.primary-btn, .secondary-btn) {
+  flex: 0 0 auto; min-height: 3.25rem; padding: 0 2rem; border-radius: 999px; box-shadow: none;
+  font: 600 1rem "Inter Tight", system-ui, sans-serif; cursor: pointer;
+}
+#root .careers-page .primary-btn { border: 0; color: #fff; background: linear-gradient(135deg, #a8662c, #824d1e); }
+#root .careers-page .primary-btn:disabled { opacity: .55; cursor: not-allowed; }
+#root .careers-page .secondary-btn { background: transparent; border: 1px solid var(--line); color: var(--fg); }
+#root .careers-page .secondary-btn:hover { border-color: var(--copper); color: var(--accent); }
+
+@media (max-width: 900px) { #root .careers-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { #root .careers-page :is(.primary-btn, .secondary-btn) { width: 100%; } }

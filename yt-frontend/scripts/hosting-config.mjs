@@ -10,7 +10,7 @@ const config = {
     ...publicRoutes.map(route => ({ src: route, dest: route === '/' ? '/home4/index.html' : `${route}/index.html` })),
     { src: '/(admin|manager|techlead|client|product-user)(/.*)?', dest: '/app-shell.html', headers: { 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'private, no-store' } },
     { src: '/efnbmms/(signup|vendor/signup)', dest: '/app-shell.html', headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
-    { src: '/(login|home-previous)', dest: '/app-shell.html', headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    { src: '/login', dest: '/app-shell.html', headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     { src: '/app-shell.html', headers: { 'X-Robots-Tag': 'noindex, nofollow' }, continue: true },
     { src: '/assets/(.*)', headers: { 'Cache-Control': 'public, max-age=31536000, immutable' }, continue: true },
     { handle: 'filesystem' },
