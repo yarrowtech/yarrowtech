@@ -388,6 +388,31 @@ html.cursor-visible .cursor-dot, html.cursor-visible .cursor-ring { opacity: 1; 
   .eco-hub b { max-width: none; }
 }
 
+/* Cards take turns: each lifts and glows for 2.5s, then the next. A full cycle is 10s. */
+.eco-card::before { content: ""; position: absolute; inset: -1px; border: 2px solid var(--eco); border-radius: 1rem; opacity: 0; pointer-events: none; }
+.eco-item { --turn-delay: 2.5s; }
+.eco-item:nth-child(2) { --turn-delay: 5s; }
+.eco-item:nth-child(3) { --turn-delay: 7.5s; }
+.eco-item:nth-child(4) { --turn-delay: 10s; }
+.eco-card { animation: eco-lift 10s ease-in-out var(--turn-delay) infinite backwards; }
+.eco-card::before { animation: eco-glow 10s ease-in-out var(--turn-delay) infinite backwards; }
+@keyframes eco-lift { 0%, 28%, 100% { transform: none; } 4%, 21% { transform: translateY(-8px); } }
+@keyframes eco-glow { 0%, 28%, 100% { opacity: 0; } 4%, 21% { opacity: 1; } }
+@keyframes eco-line { 0%, 28%, 100% { opacity: .55; } 4%, 21% { opacity: 1; } }
+@keyframes eco-dot { 0%, 28%, 100% { transform: scale(1); } 4%, 21% { transform: scale(1.8); } }
+@media (min-width: 640px) {
+  .eco-item::after, .eco-card::after { opacity: .55; animation: eco-line 10s ease-in-out var(--turn-delay) infinite backwards; }
+  .eco-item::before { animation: eco-dot 10s ease-in-out var(--turn-delay) infinite backwards; }
+}
+/* Hovering the diagram stops the turns; the hovered card keeps its own lift. */
+.eco:hover .eco-card, .eco:hover .eco-card::before, .eco:hover .eco-item::before, .eco:hover .eco-item::after, .eco:hover .eco-card::after { animation-play-state: paused; }
+.eco-card:hover { animation: none; }
+.eco-card:hover::before { animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .eco-card, .eco-card::before, .eco-item::before, .eco-item::after, .eco-card::after { animation: none !important; }
+  .eco-item::after, .eco-card::after { opacity: 1; }
+}
+
 /* Wide screens: headline on the left, ecosystem on the right */
 @media (min-width: 1280px) {
   .wrap.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37rem); align-content: center; align-items: center; column-gap: 2rem; }
