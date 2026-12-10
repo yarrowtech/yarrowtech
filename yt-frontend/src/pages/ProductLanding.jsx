@@ -13,6 +13,7 @@ export const productPresentation = {
   "electronic-educare": {
     seoTitle: "School ERP & LMS Software | EEC",
     title: "EEC", accent: "Electronic Educare",
+    demoLabel: "Register your school",
     image: photo("1509062522246-3755977927d7"), alt: "A teacher and students in a school classroom", focus: "50% 30%",
     modules: ["Academic Management", "Student Information", "Online Learning", "Fees & Accounts", "Communication", "Reports & Analytics"],
     highlights: [

@@ -28,7 +28,7 @@ export const products = [
       "Faster administration",
       "Better parent and student engagement",
     ],
-    productUrl: "https://eec-demo-seven.vercel.app",
+    productUrl: "https://erp.electroniceducare.com/school-registration",
   },
   {
     slug: "retail-management-system",

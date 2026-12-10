@@ -107,7 +107,7 @@ export default function Home2Footer() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span>© {new Date().getFullYear()} YarrowTech. All Rights Reserved.</span>
+          <span>© {new Date().getFullYear()} YarrowTech. All Rights Reserved.<br />YarrowTech is a brand of <a className="brand-owner" href="https://houseofmusa.co.in" target="_blank" rel="noopener noreferrer">HAUS OF MUSA TECH STUDIOS PRIVATE LIMITED</a>.</span>
           <div className="footer-legal-links">
             <a href="/privacy">Privacy Policy</a>
           </div>

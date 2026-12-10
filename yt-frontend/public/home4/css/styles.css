@@ -435,6 +435,9 @@ html.cursor-visible .cursor-dot, html.cursor-visible .cursor-ring { opacity: 1; 
 .tool-marquee:hover > .tool-track { animation-play-state: paused; }
 @keyframes tool-scroll { to { transform: translateX(-50%); } }
 
+.brand-owner { display: inline-block; margin-top: .4rem; font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: .02em; color: var(--accent); border-bottom: 2px solid var(--copper); transition: color .3s; }
+.brand-owner:hover { color: var(--copper); }
+
 /* ---------- Split text ---------- */
 .split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .split-inner { display: inline-block; }

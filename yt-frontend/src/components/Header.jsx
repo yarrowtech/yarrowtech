@@ -417,7 +417,7 @@ export default function Header({ headerClass = "", openLogin = false }) {
     }
 
     if (hash === "#contact") {
-      requireLoginFor(() => setShowContactModal(true));
+      setShowContactModal(true);
       return;
     }
 

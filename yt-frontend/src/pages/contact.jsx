@@ -163,7 +163,7 @@
 //                 <div className="info-copy">
 //                   <h4>Address</h4>
 //                   <span>Visit our office location</span>
-//                   <p>3A, Humayan Place, Esplanade, Kolkata, India</p>
+//                   <p>3A, Bertram St, Esplanade, Kolkata, India</p>
 //                 </div>
 //               </div>
 //             </div>
@@ -421,7 +421,7 @@ export default function ContactPage({ open = true, onClose, isModal = false, cur
                 <div className="info-copy">
                   <h4>Address</h4>
                   <span>Visit our office location</span>
-                  <p>3A, Humayan Place, Esplanade, Kolkata, India</p>
+                  <p>3A, Bertram St, Esplanade, Kolkata, India</p>
                 </div>
               </div>
             </div>

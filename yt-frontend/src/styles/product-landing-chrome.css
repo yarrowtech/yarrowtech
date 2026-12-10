@@ -94,3 +94,34 @@ html[data-theme="dark"] #root .not-found { background: #0a0a0a; color: #faf8f5; 
 #root .not-found h1 { margin: 0; color: inherit; font-family: inherit; font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
 #root .not-found p { margin: 0; color: inherit; }
 #root .not-found a { color: #b87333; }
+
+/* ---------- Contact Us popup ---------- */
+#root .contact-modal-overlay { background: rgba(10, 10, 10, .72); backdrop-filter: blur(8px); }
+#root .contact-modal-shell { background: var(--lp-bg); border: 1px solid var(--lp-line); border-radius: 1.5rem; box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+#root .contact-modal-shell::before { display: none; }
+#root .contact-modal-close { background: transparent; border: 1px solid var(--lp-line); color: var(--lp-fg); }
+#root .contact-modal-close:hover { border-color: var(--lp-copper); color: var(--lp-accent); }
+#root .contact-section-modal, #root .contact-section-modal .container { background: transparent; color: var(--lp-fg); font-family: "Inter Tight", system-ui, sans-serif; }
+#root .contact-section-modal :is(h2, h3, h4, p, span, label, strong, input, textarea, button) { font-family: "Inter Tight", system-ui, sans-serif; }
+#root .contact-section-modal .contact-heading { text-align: left; }
+#root .contact-section-modal .contact-badge { padding: 0; background: none; border: 0; color: var(--lp-muted); font: 400 .75rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+#root .contact-section-modal .contact-badge::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .6rem; border-radius: 50%; background: var(--lp-copper); }
+#root .contact-section-modal .title { color: var(--lp-fg); font-size: clamp(2.4rem, 6vw, 3.75rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+#root .contact-section-modal :is(.subtitle, .contact-description, .form-header p, .info-copy span, .contact-highlight span) { color: var(--lp-muted); }
+#root .contact-section-modal :is(h3, h4, strong, .info-copy p) { color: var(--lp-fg); letter-spacing: -.02em; }
+#root .contact-section-modal :is(.contact-eyebrow, .form-kicker, .info-copy h4, .form-group label) { color: var(--lp-accent); font: 400 .72rem "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+#root .contact-section-modal :is(.contact-info-panel, .info-card, .contact-highlight, .contact-form) { background: var(--lp-card); border: 1px solid var(--lp-line); border-radius: 1.25rem; box-shadow: none; }
+#root .contact-section-modal .contact-highlight { background: var(--lp-bg); }
+#root .contact-section-modal .info-icon-wrap { background: transparent; border: 1px solid var(--lp-line); color: var(--lp-copper); }
+#root .contact-section-modal .info-icon-wrap .icon { color: var(--lp-copper); }
+#root .contact-section-modal .form-group :is(input, textarea) { background: transparent; color: var(--lp-fg); border: 0; border-bottom: 1px solid var(--lp-line); border-radius: 0; padding-inline: 0; box-shadow: none; }
+#root .contact-section-modal .form-group :is(input, textarea)::placeholder { color: var(--lp-muted); }
+#root .contact-section-modal .form-group :is(input, textarea):focus { outline: none; border-bottom-color: var(--lp-copper); box-shadow: 0 1px 0 0 var(--lp-copper); }
+#root .contact-section-modal .submit-btn { border: 0; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #a8662c, #824d1e); box-shadow: none; }
+#root .contact-section-modal .success-msg { color: var(--lp-accent); }
+#root .contact-section-modal .contact-heading :is(.title, .subtitle) { text-align: left; margin-left: 0; }
+#root .contact-section-modal .contact-form { padding: clamp(1.25rem, 3vw, 1.75rem); }
+
+/* Company name in the footer */
+#root .brand-owner { display: inline-block; margin-top: .4rem; font-size: clamp(1.05rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: .02em; color: var(--lp-accent) !important; border-bottom: 2px solid var(--lp-copper); text-decoration: none; }
+#root .brand-owner:hover { color: var(--lp-copper) !important; }

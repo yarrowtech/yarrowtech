@@ -68,3 +68,13 @@ html[data-theme="dark"] #root .demo-page {
 
 @media (max-width: 900px) { #root .demo-page .two-column-demo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { #root .demo-page :is(.primary-btn, .secondary-btn) { width: 100%; } }
+
+/* Make the form stand out: a raised card and clearly boxed fields */
+#root .demo-page .demo-form-side { border: 1.5px solid var(--copper); box-shadow: 0 30px 60px -30px rgba(154, 94, 40, .45); }
+#root .demo-page .demo-form :is(input, textarea) {
+  padding: .85rem 1.1rem; background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--fg) 22%, transparent); border-radius: .9rem;
+}
+#root .demo-page .demo-form :is(input, textarea)::placeholder { color: color-mix(in srgb, var(--fg) 55%, transparent); }
+#root .demo-page .demo-form :is(input, textarea):hover { border-color: color-mix(in srgb, var(--copper) 60%, transparent); }
+#root .demo-page .demo-form :is(input, textarea):focus { border-color: var(--copper); box-shadow: 0 0 0 4px rgba(184, 115, 51, .2); }
+#root .demo-page .demo-form { gap: 1rem; }
